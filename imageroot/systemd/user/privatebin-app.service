@@ -24,7 +24,7 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/privatebin-app.pid \
     --tmpfs /run \
     --tmpfs /tmp \
     --tmpfs /var/lib/nginx/tmp \
-    --volume privatebin-data:/srv/data:Z \
+    --volume privatebin-data:/srv/data:z \
     --volume %S/state/privatebin/conf.php:/srv/cfg/conf.php:ro,z \
     --volume %S/state/privatebin/php.ini:/etc/php/conf.d/99-ns8.ini:ro,z \
     --volume %S/state/privatebin/nginx.conf:/etc/nginx/server.d/90-ns8.conf:ro,z \
