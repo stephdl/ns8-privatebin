@@ -73,7 +73,7 @@ flowchart LR
 
 The key stays in the part of the link after `#`, which browsers do not send. The server stores
 only the encrypted document. A password, when set, is mixed into the key derivation, PBKDF2
-SHA-256 over 100000 rounds. These facts come from upstream PrivateBin 2.1.1, `js/privatebin.js`.
+SHA-256 over 100000 rounds. These facts come from upstream PrivateBin, `js/privatebin.js`.
 
 ## Login
 

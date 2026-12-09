@@ -66,7 +66,7 @@ Read the settings with `api-cli run module/privatebin1/get-configuration`.
 | `info` | empty | Footer text, HTML allowed, up to 2000 characters. |
 | `expire_default` | `1week` | Expiration selected by default. It cannot be longer than `expire_max`. |
 | `expire_max` | `1year` | Longest expiration offered. Longer ones, `never` included, are removed from the list. |
-| `discussion` | `true` | Always on: the PrivateBin 2.1 editor fails to start without discussions. The value is ignored. |
+| `discussion` | `true` | Always on: the PrivateBin editor fails to start without discussions. The value is ignored. |
 | `open_discussion` | `false` | Preselect the discussion option. |
 | `burn_after_reading_selected` | `false` | Preselect burn after reading. |
 | `qrcode` | `true` | Offer a QR code of the document link. |

@@ -58,7 +58,7 @@ Let's Encrypt needs a valid public domain name for `host`, pointing to the node.
 - Traefik cuts a request after 60 seconds. A 50 MiB document needs about 9 Mbit/s of upload.
 - Login sessions are signed cookies. Logging out removes the cookie from the browser, but a
   copied cookie stays valid until it expires.
-- Discussions stay on: the PrivateBin 2.1 editor fails to start without them.
+- Discussions stay on: the PrivateBin editor fails to start without them.
 
 ## Testing
 
