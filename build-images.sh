@@ -16,7 +16,7 @@ repobase="${REPOBASE:-ghcr.io/nethserver}"
 reponame="privatebin"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 privatebin_image="docker.io/privatebin/nginx-fpm-alpine:2.1.1"
 auth_image="${repobase}/${reponame}-auth"
 
