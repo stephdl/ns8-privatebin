@@ -3,9 +3,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
+import collections
+import http.client
+import http.server
 import pathlib
 import socket
 import sys
+import threading
 import time
 import types
 
@@ -99,16 +103,17 @@ class Directory:
         conn.bind()
         return conn
 
-    def add_user(self, uid, password, display_name=None, locked=False):
+    def add_user(self, uid, password, display_name=None, cn=None, locked=False, flags=None):
+        """Return the DN. `flags` replaces userAccountControl on ad."""
         if self.schema == "ad":
             dn = f"CN={display_name or uid},OU=People,{BASE}"
             attributes = {
                 "objectClass": ["top", "person", "organizationalPerson", "user"], "objectCategory": "person",
-                "sAMAccountName": uid, "userAccountControl": 514 if locked else 512,
+                "sAMAccountName": uid, "userAccountControl": flags if flags is not None else (514 if locked else 512),
             }
         else:
             dn = f"uid={uid},ou=people,{BASE}"
-            attributes = {"objectClass": ["top", "posixAccount", "inetOrgPerson"], "uid": uid, "cn": uid}
+            attributes = {"objectClass": ["top", "posixAccount", "inetOrgPerson"], "uid": uid, "cn": cn or uid}
             if locked:
                 attributes["pwdAccountLockedTime"] = "20260101000000Z"
         if display_name:
@@ -153,3 +158,51 @@ def directory(srv, schema, monkeypatch):
     fake = Directory(schema)
     monkeypatch.setattr(srv, "ldap_connection", fake.factory)
     return fake
+
+
+Response = collections.namedtuple("Response", "status headers body")
+
+
+class Web:
+    """A client for the test server."""
+
+    def __init__(self, port):
+        self.port = port
+
+    def request(self, method, path, body=None, headers=None):
+        conn = http.client.HTTPConnection(LOCAL, self.port, timeout=5)
+        try:
+            conn.request(method, path, body=body, headers=headers or {})
+            response = conn.getresponse()
+            return Response(response.status, response.headers, response.read())
+        finally:
+            conn.close()
+
+    def raw(self, data):
+        """Send these bytes as they are. Return everything answered and whether the server closed the connection."""
+        answered = []
+        with socket.create_connection((LOCAL, self.port), timeout=3) as sock:
+            sock.sendall(data)
+            try:
+                while True:
+                    chunk = sock.recv(65536)
+                    if not chunk:
+                        return b"".join(answered), True
+                    answered.append(chunk)
+            except ConnectionResetError:
+                return b"".join(answered), True
+            except TimeoutError:
+                return b"".join(answered), False
+
+
+@pytest.fixture
+def web(srv, clock):
+    """The real request handler on a local port, stopped at the end of the test."""
+    httpd = http.server.ThreadingHTTPServer((LOCAL, 0), srv.Handler)
+    # The default poll of half a second would slow the stop of every test
+    thread = threading.Thread(target=httpd.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+    thread.start()
+    yield Web(httpd.server_address[1])
+    httpd.shutdown()
+    httpd.server_close()
+    thread.join()
