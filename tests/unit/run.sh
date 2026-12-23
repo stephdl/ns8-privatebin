@@ -8,13 +8,15 @@
 # Run the unit tests in containers: only podman is needed.
 #   tests/unit/run.sh          every side
 #   tests/unit/run.sh server   the login server only
+#   tests/unit/run.sh 3.11     the module scripts on this Python version (3.11 or 3.13)
 
 set -e
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 sides=("$@")
 if [ ${#sides[@]} -eq 0 ]; then
-    sides=(server)
+    # 3.11 on Rocky Linux 9, 3.13 on Debian 13: the versions of the NS8 core
+    sides=(server 3.11 3.13)
 fi
 
 run_in_python() {
@@ -32,6 +34,10 @@ for side in "${sides[@]}"; do
         image=$(sed -n 's/^FROM //p' "${root}/auth-app/Containerfile")
         echo "== server on ${image}"
         run_in_python "${image}" "-r auth-app/requirements.txt -r tests/unit/pythonreq.txt" tests/unit/server
+        ;;
+    3.11 | 3.13)
+        echo "== module scripts on Python ${side}"
+        run_in_python "docker.io/library/python:${side}-slim" "-r tests/unit/pythonreq.txt" tests/unit/module
         ;;
     *)
         echo "Unknown side: ${side}" 1>&2

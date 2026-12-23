@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [server]
+        side: [server, "3.11", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - run: tests/unit/run.sh ${{ matrix.side }}
