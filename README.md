@@ -75,6 +75,14 @@ guard and the purge timer. The CI runs both scenarios. `test-module.sh` runs `in
 ./test-module.sh <leader address> ghcr.io/stephdl/privatebin:latest
 ```
 
+The unit tests need only podman. They run in a container and change nothing in the source tree:
+
+```sh
+tests/unit/run.sh
+```
+
+They cover the access rules, the sessions, the account check and the brute force guard of the login server, on the Python image of its Containerfile.
+
 ## UI translation
 
 Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
