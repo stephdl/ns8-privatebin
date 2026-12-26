@@ -1,0 +1,22 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Remove one document and its comments",
+    "$id": "http://nethserver.org/json-schema/task/input/privatebin/remove-document",
+    "description": "Remove one document and its comments",
+    "examples": [
+        {
+            "id": "6b178026c4d501e2"
+        }
+    ],
+    "type": "object",
+    "required": [
+        "id"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{16}$"
+        }
+    },
+    "additionalProperties": false
+}

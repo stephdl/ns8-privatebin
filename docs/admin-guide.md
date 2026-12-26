@@ -177,10 +177,16 @@ scenario. Do not rely on it against spam.
 Take its ID from the URL, the part between `?` and `#`:
 
 ```sh
-runagent -m privatebin1 podman exec privatebin-app administration --delete <id>
+api-cli run module/privatebin1/remove-document --data '{"id":"<id>"}'
 ```
 
-`administration --statistics` and `administration --purge` also work.
+PrivateBin must run. The action deletes the document and its comments.
+
+The PrivateBin commands `administration --statistics` and `administration --purge` also work:
+
+```sh
+runagent -m privatebin1 podman exec privatebin-app administration --statistics
+```
 
 ## Upload size and Traefik
 
