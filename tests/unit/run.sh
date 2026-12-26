@@ -9,6 +9,7 @@
 #   tests/unit/run.sh          every side
 #   tests/unit/run.sh server   the login server only
 #   tests/unit/run.sh 3.11     the module scripts on this Python version (3.11 or 3.13)
+#   tests/unit/run.sh ui       the browser code only (Node test runner)
 
 set -e
 
@@ -16,7 +17,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 sides=("$@")
 if [ ${#sides[@]} -eq 0 ]; then
     # 3.11 on Rocky Linux 9, 3.13 on Debian 13: the versions of the NS8 core
-    sides=(server 3.11 3.13)
+    sides=(server 3.11 3.13 ui)
 fi
 
 run_in_python() {
@@ -38,6 +39,27 @@ for side in "${sides[@]}"; do
     3.11 | 3.13)
         echo "== module scripts on Python ${side}"
         run_in_python "docker.io/library/python:${side}-slim" "-r tests/unit/pythonreq.txt" tests/unit/module
+        ;;
+    ui)
+        # The Node image of build-images.sh, so there is one version to update
+        image=$(grep -oE 'docker\.io/library/node:[A-Za-z0-9._-]+(@sha256:[0-9a-f]+)?' \
+            "${root}/build-images.sh" | sort -u)
+        if [ -z "${image}" ] || [ "$(wc -l <<<"${image}")" -ne 1 ]; then
+            echo "Expected one Node image in build-images.sh, got: ${image:-none}" 1>&2
+            exit 1
+        fi
+        # node --test succeeds when it finds nothing, so fail first
+        tests=()
+        for file in "${root}"/tests/unit/ui/*.test.mjs; do
+            [ -e "${file}" ] && tests+=("${file#"${root}/"}")
+        done
+        if [ ${#tests[@]} -eq 0 ]; then
+            echo "No test file in tests/unit/ui" 1>&2
+            exit 1
+        fi
+        echo "== UI on ${image}"
+        podman run --rm --security-opt label=disable --volume "${root}:/src:ro" --workdir /src \
+            "${image}" node --test "${tests[@]}"
         ;;
     *)
         echo "Unknown side: ${side}" 1>&2
