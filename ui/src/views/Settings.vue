@@ -1177,7 +1177,8 @@ export default {
 .save-bar {
   position: sticky;
   bottom: 0;
-  z-index: 1;
+  // over the slider thumbs (3), under the tooltips (6000) and list menus (9100)
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
