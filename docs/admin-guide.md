@@ -20,11 +20,14 @@ can run on one node, each with its own host name.
 **Status** shows the images and the volumes, with a button to open PrivateBin. A card says who can
 create documents, and a warning shows when anyone on the Internet can, or when the user domain of
 the login is not on the cluster anymore. A card gives the total size of the documents, not their
-number. Another says how long ago the daily cleanup of the expired documents started, or that it
+number, with a button to the Documents page. Another says how long ago the daily cleanup of the expired documents started, or that it
 has not run, is stopped or failed. When it is stopped, a warning shows: save the settings again to
 start it. Until the first daily cleanup, the time can be the installation date, for example after a
 reboot. The services section lists only the services in trouble:
 failed ones, and stopped ones when the instance has a host and a route.
+
+**Documents** lists the newest documents with their ID, creation date, expiration and size, and
+removes one, see [Remove a document](#remove-a-document). The server cannot read the content.
 
 **Settings** has one section per topic: **Web access** (host name and Let's Encrypt), **Who can
 create documents** (private networks, login and delay), **Expiration and size**, **Editor options**,
@@ -174,13 +177,20 @@ scenario. Do not rely on it against spam.
 
 ### Remove a document
 
-Take its ID from the URL, the part between `?` and `#`:
+Open the **Documents** page and paste the link of the document in the search field. A delete link
+or the ID alone work too. Only the ID is kept: the key after `#` stays in your browser. Then choose
+**Remove** in the menu of the row. The document and its comments are deleted for everyone.
+
+- The page lists the 1000 newest documents. To find an older one, paste its link or its full ID.
+- PrivateBin must run. When it is stopped, the list shows but **Remove** is disabled.
+- A file that is damaged shows the expiration **Unknown**. It can be removed.
+- A removal is final. The backups made before still hold the document.
+
+The same removal from the command line, with the ID, the part of the link between `?` and `#`:
 
 ```sh
 api-cli run module/privatebin1/remove-document --data '{"id":"<id>"}'
 ```
-
-PrivateBin must run. The action deletes the document and its comments.
 
 The PrivateBin commands `administration --statistics` and `administration --purge` also work:
 

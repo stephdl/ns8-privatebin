@@ -56,7 +56,40 @@
     "cleanup_failed": "Fehlgeschlagen",
     "cleanup_description": "Tägliche Bereinigung der abgelaufenen Dokumente",
     "warning_cleanup_title": "Die tägliche Bereinigung läuft nicht",
-    "warning_cleanup_description": "Abgelaufene Dokumente können auf der Festplatte bleiben. Speichere die Einstellungen erneut, um sie zu starten."
+    "warning_cleanup_description": "Abgelaufene Dokumente können auf der Festplatte bleiben. Speichere die Einstellungen erneut, um sie zu starten.",
+    "go_to_documents": "Zu den Dokumenten"
+  },
+  "documents": {
+    "title": "Dokumente",
+    "description": "Der Server kann die Dokumente nicht lesen. Sie sehen nur, wann sie erstellt wurden, wann sie ablaufen und wie groß sie sind.",
+    "refresh": "Aktualisieren",
+    "search": "Nach ID suchen oder Link einfügen",
+    "search_helper": "Von einem Link wird nur die ID behalten. Der Schlüssel nach # verlässt nie Ihren Browser.",
+    "search_no_id": "Keine Dokument-ID in diesem Text. Fügen Sie den vollständigen Link ein oder die 16 Zeichen nach dem Fragezeichen.",
+    "col_id": "ID",
+    "col_created": "Erstellt",
+    "col_expires": "Läuft ab",
+    "col_size": "Größe",
+    "never": "Nie",
+    "expired": "Abgelaufen",
+    "unknown": "Unbekannt",
+    "no_documents": "Keine Dokumente",
+    "no_documents_description": "Die Dokumente erscheinen hier, sobald jemand welche erstellt.",
+    "not_configured_description": "Legen Sie in den Einstellungen einen Hostnamen fest, um PrivateBin zu starten.",
+    "no_match": "Kein Dokument mit dieser ID",
+    "no_match_description": "Es ist abgelaufen, wurde gelöscht oder liegt auf einer anderen Instanz.",
+    "no_match_cut_description": "Nur die neuesten Dokumente werden aufgelistet. Fügen Sie die vollständige ID ein, um ein älteres zu finden.",
+    "cut_title": "Die Liste ist nicht vollständig",
+    "cut_description": "Sie zeigt die {shown} neuesten von {total} Dokumenten. Suchen Sie mit einer vollständigen ID oder einem Link, um ein älteres zu finden.",
+    "stopped_title": "PrivateBin ist angehalten",
+    "stopped_description": "Sie können die Dokumente sehen, aber nicht entfernen.",
+    "go_to_status": "Zum Status",
+    "remove": "Entfernen",
+    "remove_title": "Dokument entfernen",
+    "remove_description": "Das Dokument und seine Kommentare werden für alle gelöscht. Dies kann nicht rückgängig gemacht werden. Zuvor erstellte Sicherungen enthalten es weiterhin.",
+    "remove_confirm": "Dokument entfernen",
+    "gone_title": "Dieses Dokument war bereits weg",
+    "gone_description": "Das Dokument {id} ist abgelaufen, wurde einmal gelesen oder wurde von jemand anderem gelöscht."
   },
   "settings": {
     "title": "Einstellungen",
@@ -166,7 +199,9 @@
     "list-backups": "Backups auflisten",
     "list-installed-modules": "Installierte Module auflisten",
     "restart-module": "Modul neu starten",
-    "get-health": "Zustand abrufen"
+    "get-health": "Zustand abrufen",
+    "search-documents": "Dokumente suchen",
+    "remove-document": "Dokument entfernen"
   },
   "error": {
     "error": "Fehler",

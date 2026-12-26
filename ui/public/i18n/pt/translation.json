@@ -56,7 +56,40 @@
     "cleanup_failed": "Falhou",
     "cleanup_description": "Limpeza diária dos documentos expirados",
     "warning_cleanup_title": "A limpeza diária não está em execução",
-    "warning_cleanup_description": "Os documentos expirados podem ficar no disco. Guarde novamente as definições para a iniciar."
+    "warning_cleanup_description": "Os documentos expirados podem ficar no disco. Guarde novamente as definições para a iniciar.",
+    "go_to_documents": "Ir para os documentos"
+  },
+  "documents": {
+    "title": "Documentos",
+    "description": "O servidor não consegue ler os documentos. Só se vê quando foram criados, quando expiram e o seu tamanho.",
+    "refresh": "Atualizar",
+    "search": "Pesquisar por ID ou colar uma ligação",
+    "search_helper": "De uma ligação só se guarda o ID. A chave depois de # nunca sai do seu navegador.",
+    "search_no_id": "Não há nenhum ID de documento neste texto. Cole a ligação completa, ou os 16 caracteres depois do ponto de interrogação.",
+    "col_id": "ID",
+    "col_created": "Criado",
+    "col_expires": "Expira",
+    "col_size": "Tamanho",
+    "never": "Nunca",
+    "expired": "Expirado",
+    "unknown": "Desconhecido",
+    "no_documents": "Sem documentos",
+    "no_documents_description": "Os documentos aparecem aqui quando alguém os criar.",
+    "not_configured_description": "Defina um nome de anfitrião nas Definições para iniciar o PrivateBin.",
+    "no_match": "Nenhum documento com este ID",
+    "no_match_description": "Expirou, foi eliminado, ou está noutra instância.",
+    "no_match_cut_description": "Só são listados os documentos mais recentes. Cole o ID completo para encontrar um mais antigo.",
+    "cut_title": "A lista não está completa",
+    "cut_description": "Mostra os {shown} documentos mais recentes de {total}. Pesquise com um ID completo ou uma ligação para encontrar um mais antigo.",
+    "stopped_title": "O PrivateBin está parado",
+    "stopped_description": "Pode ver os documentos, mas não os remover.",
+    "go_to_status": "Ir para o estado",
+    "remove": "Remover",
+    "remove_title": "Remover documento",
+    "remove_description": "O documento e os seus comentários são eliminados para todos. Não é possível anular. As cópias de segurança feitas antes ainda o contêm.",
+    "remove_confirm": "Remover documento",
+    "gone_title": "Este documento já não existia",
+    "gone_description": "O documento {id} expirou, foi lido uma vez, ou foi eliminado por outra pessoa."
   },
   "settings": {
     "title": "Definições",
@@ -166,7 +199,9 @@
     "list-backups": "Listar as cópias de segurança",
     "list-installed-modules": "Listar os módulos instalados",
     "restart-module": "Reiniciar o módulo",
-    "get-health": "Obter estado de saúde"
+    "get-health": "Obter estado de saúde",
+    "search-documents": "Pesquisar documentos",
+    "remove-document": "Remover documento"
   },
   "error": {
     "error": "Erro",

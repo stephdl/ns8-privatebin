@@ -259,7 +259,21 @@
               :icon="DataBase32"
               :loading="loading.getHealth"
               class="min-height-card"
-            />
+            >
+              <template slot="content">
+                <div class="card-rows">
+                  <div class="card-row">
+                    <NsButton
+                      kind="ghost"
+                      :icon="ArrowRight20"
+                      @click="goToAppPage(instanceName, 'documents')"
+                    >
+                      {{ $t("status.go_to_documents") }}
+                    </NsButton>
+                  </div>
+                </div>
+              </template>
+            </NsInfoCard>
             <!-- daily cleanup -->
             <NsInfoCard
               light

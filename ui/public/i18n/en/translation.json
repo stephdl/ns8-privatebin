@@ -56,7 +56,40 @@
     "cleanup_failed": "Failed",
     "cleanup_description": "Daily cleanup of the expired documents",
     "warning_cleanup_title": "The daily cleanup is not running",
-    "warning_cleanup_description": "Expired documents can stay on the disk. Save the settings again to start it."
+    "warning_cleanup_description": "Expired documents can stay on the disk. Save the settings again to start it.",
+    "go_to_documents": "Go to documents"
+  },
+  "documents": {
+    "title": "Documents",
+    "description": "The server cannot read the documents. You only see when they were created, when they expire and their size.",
+    "refresh": "Refresh",
+    "search": "Search by ID or paste a link",
+    "search_helper": "Only the ID of a link is kept. The key after # never leaves your browser.",
+    "search_no_id": "No document ID in this text. Paste the full link, or the 16 characters after the question mark.",
+    "col_id": "ID",
+    "col_created": "Created",
+    "col_expires": "Expires",
+    "col_size": "Size",
+    "never": "Never",
+    "expired": "Expired",
+    "unknown": "Unknown",
+    "no_documents": "No documents",
+    "no_documents_description": "The documents show here once someone creates them.",
+    "not_configured_description": "Set a host name in Settings to start PrivateBin.",
+    "no_match": "No document with this ID",
+    "no_match_description": "It has expired, was deleted, or is on another instance.",
+    "no_match_cut_description": "Only the newest documents are listed. Paste the full ID to find an older one.",
+    "cut_title": "The list is not complete",
+    "cut_description": "It shows the {shown} newest documents of {total}. Search with a full ID or a link to find an older one.",
+    "stopped_title": "PrivateBin is stopped",
+    "stopped_description": "You can see the documents, but not remove them.",
+    "go_to_status": "Go to status",
+    "remove": "Remove",
+    "remove_title": "Remove document",
+    "remove_description": "The document and its comments are deleted for everyone. You cannot undo this. The backups made before still hold it.",
+    "remove_confirm": "Remove document",
+    "gone_title": "This document was already gone",
+    "gone_description": "The document {id} has expired, was read once, or was deleted by someone else."
   },
   "settings": {
     "title": "Settings",
@@ -166,7 +199,9 @@
     "list-backups": "List backups",
     "list-installed-modules": "List installed modules",
     "restart-module": "Restart module",
-    "get-health": "Get health"
+    "get-health": "Get health",
+    "search-documents": "Search documents",
+    "remove-document": "Remove document"
   },
   "error": {
     "error": "Error",
