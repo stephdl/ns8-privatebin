@@ -300,12 +300,18 @@ Take screenshots of the module pages
     ...                entry. Tagged ui: the shared runner skips it unless
     ...                RUN_UI_TESTS is true, since it needs a browser.
     [Tags]    ui
+    # Creation is open to the Internet here: the pictures must not show that warning
+    Run task    module/${module_id}/configure-module    {${BASE_CONFIG.replace('"private_creators":false', '"private_creators":true')}}
+    Wait Until Keyword Succeeds    20 times    3 seconds
+    ...    PrivateBin answers
     Import Library    Browser
     New Browser    chromium    headless=True
     New Context    ignoreHTTPSErrors=True    viewport={'width': 1280, 'height': 900}
     Login to cluster-admin
     Go To    https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}
     Wait For Elements State    iframe >>> h2 >> text="Status"    visible    timeout=10s
+    # The health section shows once the configuration is read
+    Wait For Elements State    iframe >>> h4 >> text="PrivateBin health"    visible    timeout=20s
     # The page fills itself from several tasks: let them land
     Sleep    5s
     Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/1._Status.png
