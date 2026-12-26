@@ -48,7 +48,15 @@
     "warning_public_description": "Botek diskoa dokumentuz bete dezakete. Eskatu saio-hasiera, edo onartu sare pribatuak soilik.",
     "warning_domain_gone_title": "Ez da erabiltzaile-domeinua aurkitu",
     "warning_domain_gone_description": "{domain} domeinua ez dago jada kluster honetan. Saio-hasiera berriek huts egiten dute.",
-    "service_failed": "Huts egin du"
+    "service_failed": "Huts egin du",
+    "storage": "Dokumentuen tamaina",
+    "cleanup_ago": "Duela ordubete baino gutxiago | Duela ordu 1 | Duela {hours} ordu",
+    "cleanup_never": "Oraindik ez da exekutatu",
+    "cleanup_stopped": "Geldituta",
+    "cleanup_failed": "Huts egin du",
+    "cleanup_description": "Iraungitako dokumentuen eguneroko garbiketa",
+    "warning_cleanup_title": "Eguneroko garbiketa ez dago martxan",
+    "warning_cleanup_description": "Iraungitako dokumentuak diskoan gera daitezke. Gorde ezarpenak berriro, abiarazteko."
   },
   "settings": {
     "title": "Ezarpenak",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Zerrendatu babeskopien biltegiak",
     "list-backups": "Zerrendatu babeskopiak",
     "list-installed-modules": "Zerrendatu instalatutako moduluak",
-    "restart-module": "Berrabiarazi modulua"
+    "restart-module": "Berrabiarazi modulua",
+    "get-health": "Eskuratu egoera"
   },
   "error": {
     "error": "Errorea",

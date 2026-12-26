@@ -48,7 +48,15 @@
     "warning_public_description": "Bots podem encher o disco de documentos. Exija início de sessão, ou permita apenas redes privadas.",
     "warning_domain_gone_title": "Domínio de utilizadores não encontrado",
     "warning_domain_gone_description": "O domínio {domain} já não está neste cluster. Os novos inícios de sessão falham.",
-    "service_failed": "Falhou"
+    "service_failed": "Falhou",
+    "storage": "Tamanho dos documentos",
+    "cleanup_ago": "Há menos de 1 hora | Há 1 hora | Há {hours} horas",
+    "cleanup_never": "Ainda não executada",
+    "cleanup_stopped": "Parada",
+    "cleanup_failed": "Falhou",
+    "cleanup_description": "Limpeza diária dos documentos expirados",
+    "warning_cleanup_title": "A limpeza diária não está em execução",
+    "warning_cleanup_description": "Os documentos expirados podem ficar no disco. Guarde novamente as definições para a iniciar."
   },
   "settings": {
     "title": "Definições",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Listar os repositórios de cópia de segurança",
     "list-backups": "Listar as cópias de segurança",
     "list-installed-modules": "Listar os módulos instalados",
-    "restart-module": "Reiniciar o módulo"
+    "restart-module": "Reiniciar o módulo",
+    "get-health": "Obter estado de saúde"
   },
   "error": {
     "error": "Erro",
