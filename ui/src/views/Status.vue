@@ -58,6 +58,7 @@
           <!-- web application -->
           <NsInfoCard
             light
+            wrapTitle
             :title="$t('status.privatebin_webapp')"
             :description="host ? host : $t('status.not_configured')"
             :icon="Wikis32"
