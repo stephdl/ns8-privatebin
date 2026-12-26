@@ -19,9 +19,9 @@ can run on one node, each with its own host name.
 
 **Status** shows the services, the images and the volumes, with a button to open PrivateBin.
 
-**Settings** holds the host name and Let's Encrypt, then **Document creation**: who can create
-documents, the delay and the login. **Advanced** holds the look of the page, the expiration, the
-attachments and the size limit.
+**Settings** has one section per topic: **Web access** (host name and Let's Encrypt), **Who can
+create documents** (private networks, login and delay), **Expiration and size**, **Editor options**,
+**Branding** and **Languages**.
 
 ## Settings
 
