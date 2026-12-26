@@ -192,6 +192,16 @@
           <h4>{{ $t("status.privatebin_health") }}</h4>
         </cv-column>
       </cv-row>
+      <cv-row v-if="error.getHealth">
+        <cv-column>
+          <NsInlineNotification
+            kind="error"
+            :title="$t('action.get-health')"
+            :description="error.getHealth"
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
       <cv-row v-if="healthWarnings.length">
         <cv-column>
           <NsInlineNotification
@@ -240,6 +250,26 @@
                 </div>
               </template>
             </NsInfoCard>
+            <!-- size of the documents -->
+            <NsInfoCard
+              light
+              wrapTitle
+              :title="(health && health.used_bytes) | byteFormat"
+              :description="$t('status.storage')"
+              :icon="DataBase32"
+              :loading="loading.getHealth"
+              class="min-height-card"
+            />
+            <!-- daily cleanup -->
+            <NsInfoCard
+              light
+              wrapTitle
+              :title="cleanupTitle"
+              :description="$t('status.cleanup_description')"
+              :icon="Time32"
+              :loading="loading.getHealth"
+              class="min-height-card"
+            />
           </div>
         </cv-column>
       </cv-row>
@@ -473,6 +503,8 @@ import {
 import RestartModuleModal from "@/components/RestartModuleModal.vue";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
 import { servicesToShow } from "@/servicesToShow";
+import { cleanupState } from "@/cleanupState";
+import ModuleTask from "@/mixins/moduleTask";
 
 export default {
   name: "Status",
@@ -483,6 +515,7 @@ export default {
     IconService,
     UtilService,
     PageTitleService,
+    ModuleTask,
   ],
   pageTitle() {
     return this.$t("status.title") + " - " + this.appName;
@@ -501,6 +534,8 @@ export default {
       ldapDomain: "",
       ldapDomainList: [],
       rateLimit: 0,
+      health: null,
+      healthReadAt: 0,
       status: {
         instance: "",
         services: [],
@@ -520,12 +555,14 @@ export default {
         getStatus: false,
         listBackupRepositories: false,
         listBackups: false,
+        getHealth: false,
       },
       error: {
         getConfiguration: "",
         getStatus: "",
         listBackupRepositories: "",
         listBackups: "",
+        getHealth: "",
       },
     };
   },
@@ -601,6 +638,22 @@ export default {
       // No rule when the configuration was not read
       return icons[this.accessRule] || this.Locked32;
     },
+    cleanup() {
+      return cleanupState(
+        this.health && this.health.cleanup,
+        this.healthReadAt
+      );
+    },
+    cleanupTitle() {
+      const { state, hours } = this.cleanup;
+      if (state === "unknown") {
+        return "-";
+      }
+      if (state === "ago") {
+        return this.$tc("status.cleanup_ago", hours, { hours });
+      }
+      return this.$t(`status.cleanup_${state}`);
+    },
     healthWarnings() {
       if (!this.isConfigurationRead) {
         return [];
@@ -611,6 +664,9 @@ export default {
       }
       if (this.ldapDomain && !this.ldapDomainList.includes(this.ldapDomain)) {
         warnings.push("warning_domain_gone");
+      }
+      if (this.cleanup.state === "stopped") {
+        warnings.push("warning_cleanup");
       }
       return warnings;
     },
@@ -638,10 +694,29 @@ export default {
     this.getConfiguration();
     this.getStatus();
     this.listBackupRepositories();
+    this.getHealth();
   },
   methods: {
     goToWebapp() {
       window.open(`https://${this.host}`, "_blank");
+    },
+    getHealth() {
+      this.loading.getHealth = true;
+      this.error.getHealth = "";
+      const fail = (message) => {
+        this.error.getHealth = message;
+        this.loading.getHealth = false;
+      };
+      this.runModuleTask({
+        action: "get-health",
+        completed: (output) => {
+          this.health = output;
+          this.healthReadAt = Date.now();
+          this.loading.getHealth = false;
+        },
+        aborted: fail,
+        failed: fail,
+      });
     },
     async getConfiguration() {
       this.loading.getConfiguration = true;

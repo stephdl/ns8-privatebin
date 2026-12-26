@@ -19,7 +19,11 @@ can run on one node, each with its own host name.
 
 **Status** shows the images and the volumes, with a button to open PrivateBin. A card says who can
 create documents, and a warning shows when anyone on the Internet can, or when the user domain of
-the login is not on the cluster anymore. The services section lists only the services in trouble:
+the login is not on the cluster anymore. A card gives the total size of the documents, not their
+number. Another says how long ago the daily cleanup of the expired documents started, or that it
+has not run, is stopped or failed. When it is stopped, a warning shows: save the settings again to
+start it. Until the first daily cleanup, the time can be the installation date, for example after a
+reboot. The services section lists only the services in trouble:
 failed ones, and stopped ones when the instance has a host and a route.
 
 **Settings** has one section per topic: **Web access** (host name and Let's Encrypt), **Who can

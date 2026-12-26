@@ -48,7 +48,15 @@
     "warning_public_description": "Bots können die Festplatte mit Dokumenten füllen. Verlange eine Anmeldung, oder erlaube nur private Netzwerke.",
     "warning_domain_gone_title": "Benutzerdomäne nicht gefunden",
     "warning_domain_gone_description": "Die Domäne {domain} ist nicht mehr auf diesem Cluster. Neue Anmeldungen schlagen fehl.",
-    "service_failed": "Fehlgeschlagen"
+    "service_failed": "Fehlgeschlagen",
+    "storage": "Größe der Dokumente",
+    "cleanup_ago": "Vor weniger als 1 Stunde | Vor 1 Stunde | Vor {hours} Stunden",
+    "cleanup_never": "Noch nicht ausgeführt",
+    "cleanup_stopped": "Angehalten",
+    "cleanup_failed": "Fehlgeschlagen",
+    "cleanup_description": "Tägliche Bereinigung der abgelaufenen Dokumente",
+    "warning_cleanup_title": "Die tägliche Bereinigung läuft nicht",
+    "warning_cleanup_description": "Abgelaufene Dokumente können auf der Festplatte bleiben. Speichere die Einstellungen erneut, um sie zu starten."
   },
   "settings": {
     "title": "Einstellungen",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Backup-Repositories auflisten",
     "list-backups": "Backups auflisten",
     "list-installed-modules": "Installierte Module auflisten",
-    "restart-module": "Modul neu starten"
+    "restart-module": "Modul neu starten",
+    "get-health": "Zustand abrufen"
   },
   "error": {
     "error": "Fehler",

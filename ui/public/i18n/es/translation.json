@@ -48,7 +48,15 @@
     "warning_public_description": "Los bots pueden llenar el disco de documentos. Exige inicio de sesión, o permite solo las redes privadas.",
     "warning_domain_gone_title": "Dominio de usuarios no encontrado",
     "warning_domain_gone_description": "El dominio {domain} ya no está en este clúster. Los nuevos inicios de sesión fallan.",
-    "service_failed": "Con fallos"
+    "service_failed": "Con fallos",
+    "storage": "Tamaño de los documentos",
+    "cleanup_ago": "Hace menos de 1 hora | Hace 1 hora | Hace {hours} horas",
+    "cleanup_never": "Aún no ejecutada",
+    "cleanup_stopped": "Detenida",
+    "cleanup_failed": "Fallida",
+    "cleanup_description": "Limpieza diaria de los documentos caducados",
+    "warning_cleanup_title": "La limpieza diaria no está funcionando",
+    "warning_cleanup_description": "Los documentos caducados pueden quedarse en el disco. Guarda los ajustes de nuevo para iniciarla."
   },
   "settings": {
     "title": "Ajustes",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Listar los repositorios de copia de seguridad",
     "list-backups": "Listar las copias de seguridad",
     "list-installed-modules": "Listar los módulos instalados",
-    "restart-module": "Reiniciar el módulo"
+    "restart-module": "Reiniciar el módulo",
+    "get-health": "Obtener estado"
   },
   "error": {
     "error": "Error",

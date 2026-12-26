@@ -48,7 +48,15 @@
     "warning_public_description": "I bot possono riempire il disco di documenti. Richiedi l'accesso, oppure consenti solo le reti private.",
     "warning_domain_gone_title": "Dominio utente non trovato",
     "warning_domain_gone_description": "Il dominio {domain} non è più su questo cluster. I nuovi accessi falliscono.",
-    "service_failed": "In errore"
+    "service_failed": "In errore",
+    "storage": "Dimensione dei documenti",
+    "cleanup_ago": "Meno di 1 ora fa | 1 ora fa | {hours} ore fa",
+    "cleanup_never": "Non ancora eseguita",
+    "cleanup_stopped": "Ferma",
+    "cleanup_failed": "Fallita",
+    "cleanup_description": "Pulizia giornaliera dei documenti scaduti",
+    "warning_cleanup_title": "La pulizia giornaliera non è attiva",
+    "warning_cleanup_description": "I documenti scaduti possono restare sul disco. Salva di nuovo le impostazioni per avviarla."
   },
   "settings": {
     "title": "Impostazioni",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Elenca i repository di backup",
     "list-backups": "Elenca i backup",
     "list-installed-modules": "Elenca i moduli installati",
-    "restart-module": "Riavvia il modulo"
+    "restart-module": "Riavvia il modulo",
+    "get-health": "Ottieni lo stato di salute"
   },
   "error": {
     "error": "Errore",

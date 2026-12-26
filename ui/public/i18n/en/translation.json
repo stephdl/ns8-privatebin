@@ -48,7 +48,15 @@
     "warning_public_description": "Bots can fill the disk with documents. Require a login, or allow only private networks.",
     "warning_domain_gone_title": "User domain not found",
     "warning_domain_gone_description": "The domain {domain} is not on this cluster anymore. New logins fail.",
-    "service_failed": "Failed"
+    "service_failed": "Failed",
+    "storage": "Size of the documents",
+    "cleanup_ago": "Less than 1 hour ago | 1 hour ago | {hours} hours ago",
+    "cleanup_never": "Not run yet",
+    "cleanup_stopped": "Stopped",
+    "cleanup_failed": "Failed",
+    "cleanup_description": "Daily cleanup of the expired documents",
+    "warning_cleanup_title": "The daily cleanup is not running",
+    "warning_cleanup_description": "Expired documents can stay on the disk. Save the settings again to start it."
   },
   "settings": {
     "title": "Settings",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "List backup repositories",
     "list-backups": "List backups",
     "list-installed-modules": "List installed modules",
-    "restart-module": "Restart module"
+    "restart-module": "Restart module",
+    "get-health": "Get health"
   },
   "error": {
     "error": "Error",

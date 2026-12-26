@@ -48,7 +48,15 @@
     "warning_public_description": "Des bots peuvent remplir le disque de documents. Exigez une connexion, ou autorisez uniquement les réseaux privés.",
     "warning_domain_gone_title": "Domaine utilisateur introuvable",
     "warning_domain_gone_description": "Le domaine {domain} n'est plus sur ce cluster. Les nouvelles connexions échouent.",
-    "service_failed": "En échec"
+    "service_failed": "En échec",
+    "storage": "Taille des documents",
+    "cleanup_ago": "Il y a moins d'1 heure | Il y a 1 heure | Il y a {hours} heures",
+    "cleanup_never": "Pas encore exécuté",
+    "cleanup_stopped": "Arrêté",
+    "cleanup_failed": "Échoué",
+    "cleanup_description": "Nettoyage quotidien des documents expirés",
+    "warning_cleanup_title": "Le nettoyage quotidien ne fonctionne pas",
+    "warning_cleanup_description": "Des documents expirés peuvent rester sur le disque. Enregistrez à nouveau les paramètres pour le démarrer."
   },
   "settings": {
     "title": "Paramètres",
@@ -157,7 +165,8 @@
     "list-backup-repositories": "Lister les dépôts de sauvegarde",
     "list-backups": "Lister les sauvegardes",
     "list-installed-modules": "Lister les modules installés",
-    "restart-module": "Redémarrer le module"
+    "restart-module": "Redémarrer le module",
+    "get-health": "Obtenir l'état de santé"
   },
   "error": {
     "error": "Erreur",
