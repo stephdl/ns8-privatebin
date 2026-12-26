@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+"""The newest documents, or one by its full ID. Never asks PrivateBin for a document."""
+
+import json
+import subprocess
+import sys
+
+import agent
+import privatebin_documents
+from privatebin_container import ContainerError, is_running
+from privatebin_volume import VolumeError, volume_path
+
+
+def fail(reason):
+    # Never the output of the walk: it can name files, and a file name is a document ID
+    print(agent.SD_ERR + reason, file=sys.stderr)
+    sys.exit(1)
+
+
+def walk(path, data):
+    # Started by its path: "-m" would put the state folder first in the import path.
+    # The limit is inside unshare: killing podman alone would leave the walk running
+    command = ["podman", "unshare", "timeout", "-k", "5", "60",
+               sys.executable, privatebin_documents.__file__, path]
+    try:
+        result = subprocess.run(command, input=json.dumps(data), capture_output=True, text=True,
+                                errors="replace", timeout=70)
+    except subprocess.TimeoutExpired:
+        fail("document walk: timeout")
+    except OSError:
+        fail("document walk: cannot run")
+    if result.returncode == 124:
+        fail("document walk: timeout")
+    if result.returncode != 0:
+        fail(f"document walk: exit {result.returncode}")
+    try:
+        output = json.loads(result.stdout)
+        return {"documents": output["documents"], "total": output["total"]}
+    except (ValueError, KeyError, TypeError):
+        fail("document walk: unreadable output")
+
+
+data = json.load(sys.stdin)
+
+try:
+    path = volume_path()
+    result = {"documents": [], "total": 0} if path is None else walk(path, data)
+    # Read last, so it is as fresh as possible
+    result["running"] = is_running()
+except (VolumeError, ContainerError) as error:
+    fail(str(error))
+
+json.dump(result, fp=sys.stdout)

@@ -1,0 +1,74 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Documents",
+    "$id": "http://nethserver.org/json-schema/task/output/privatebin/search-documents",
+    "description": "The newest documents, or one by its ID",
+    "examples": [
+        {
+            "documents": [
+                {
+                    "id": "6b178026c4d501e2",
+                    "created": 1798288072,
+                    "expires": 1798892872,
+                    "bytes": 1250,
+                    "readable": true
+                }
+            ],
+            "total": 1,
+            "running": true
+        }
+    ],
+    "type": "object",
+    "required": [
+        "documents",
+        "total",
+        "running"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "documents": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "created",
+                    "expires",
+                    "bytes",
+                    "readable"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{16}$"
+                    },
+                    "created": {
+                        "type": "integer"
+                    },
+                    "expires": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "bytes": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "readable": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
+        "total": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "running": {
+            "type": "boolean"
+        }
+    }
+}
