@@ -17,7 +17,10 @@ can run on one node, each with its own host name.
 
 ## Pages of the module
 
-**Status** shows the services, the images and the volumes, with a button to open PrivateBin.
+**Status** shows the images and the volumes, with a button to open PrivateBin. A card says who can
+create documents, and a warning shows when anyone on the Internet can, or when the user domain of
+the login is not on the cluster anymore. The services section lists only the services in trouble:
+failed ones, and stopped ones when the instance has a host and a route.
 
 **Settings** has one section per topic: **Web access** (host name and Let's Encrypt), **Who can
 create documents** (private networks, login and delay), **Expiration and size**, **Editor options**,
@@ -191,7 +194,8 @@ comes back after PrivateBin during a restore, the `user-domain-changed` event bi
 restarts the pod.
 
 A restore or a plain clone keeps the source host. When that host is already used on the cluster,
-the instance gets no route: Settings shows a warning, and saving a new host name publishes it. A
+the instance gets no route: Status and Settings show a warning, and saving a new host name in
+Settings publishes it. A
 move keeps its host and its route.
 
 ## Upgrade

@@ -39,6 +39,16 @@
         />
       </cv-column>
     </cv-row>
+    <cv-row v-if="isRouteMissing">
+      <cv-column>
+        <NsInlineNotification
+          kind="warning"
+          :title="$t('status.no_route_title')"
+          :description="$t('status.no_route_description')"
+          :showCloseButton="false"
+        />
+      </cv-column>
+    </cv-row>
     <cv-row>
       <cv-column>
         <!-- card grid -->
@@ -174,33 +184,83 @@
         </div>
       </cv-column>
     </cv-row>
+    <!-- PrivateBin health -->
+    <template v-if="isHealthShown">
+      <cv-row>
+        <cv-column class="page-subtitle">
+          <h4>{{ $t("status.privatebin_health") }}</h4>
+        </cv-column>
+      </cv-row>
+      <cv-row v-if="healthWarnings.length">
+        <cv-column>
+          <NsInlineNotification
+            v-for="warning in healthWarnings"
+            :key="warning"
+            kind="warning"
+            :title="$t(`status.${warning}_title`)"
+            :description="
+              $t(`status.${warning}_description`, { domain: ldapDomain })
+            "
+            :showCloseButton="false"
+          />
+        </cv-column>
+      </cv-row>
+      <cv-row>
+        <cv-column>
+          <div
+            class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
+          >
+            <!-- who can create documents -->
+            <NsInfoCard
+              light
+              wrapTitle
+              :title="accessRule ? $t(`status.access_${accessRule}`) : '-'"
+              :description="
+                accessRule
+                  ? $t(`status.access_${accessRule}_description`, {
+                      seconds: rateLimit,
+                    })
+                  : $t('status.access')
+              "
+              :icon="accessIcon"
+              class="min-height-card"
+            >
+              <template slot="content">
+                <div class="card-rows">
+                  <div class="card-row">
+                    <NsButton
+                      kind="ghost"
+                      :icon="ArrowRight20"
+                      @click="goToAppPage(instanceName, 'settings')"
+                    >
+                      {{ $t("status.go_to_settings") }}
+                    </NsButton>
+                  </div>
+                </div>
+              </template>
+            </NsInfoCard>
+          </div>
+        </cv-column>
+      </cv-row>
+    </template>
     <!-- services -->
     <cv-row>
       <cv-column class="page-subtitle">
-        <h4>{{ $t("status.failed_services") }}</h4>
+        <h4>{{ $tc("status.services", 2) }}</h4>
       </cv-column>
     </cv-row>
-    <cv-row v-if="!loading.getStatus">
-      <cv-column v-if="!status.services.length">
+    <cv-row v-if="!loading.getStatus && !loading.getConfiguration">
+      <cv-column v-if="error.getStatus || !status.services.length">
         <cv-tile light>
           <NsEmptyState :title="$t('status.no_services')"> </NsEmptyState>
         </cv-tile>
       </cv-column>
-      <cv-column v-else-if="!failedServices.length">
-        <cv-tile light>
-          <NsEmptyState :title="$t('status.all_services_running')">
-            <template #pictogram>
-              <CircleCheckPictogram />
-            </template>
-          </NsEmptyState>
-        </cv-tile>
-      </cv-column>
-      <cv-column v-else>
+      <cv-column v-else-if="servicesList.length">
         <div
           class="card-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4"
         >
           <NsSystemdServiceCard
-            v-for="service in failedServices"
+            v-for="service in servicesList"
             :key="service.name"
             light
             class="min-height-card"
@@ -209,8 +269,38 @@
             :failed="service.failed"
             :enabled="service.enabled"
             :icon="Cube32"
+            :failedLabel="$t('status.service_failed')"
+            :activeLabel="core.$t('common.active')"
+            :inactiveLabel="core.$t('common.not_active')"
+            :enabledLabel="core.$t('common.enabled')"
+            :disaledLabel="core.$t('common.disabled')"
           />
         </div>
+      </cv-column>
+      <cv-column v-else-if="error.getConfiguration">
+        <cv-tile light>
+          <NsEmptyState :title="$t('error.cannot_retrieve_configuration')">
+          </NsEmptyState>
+        </cv-tile>
+      </cv-column>
+      <cv-column v-else-if="!host">
+        <cv-tile light>
+          <NsEmptyState :title="$t('status.not_configured')"> </NsEmptyState>
+        </cv-tile>
+      </cv-column>
+      <cv-column v-else-if="!isRouteConfigured">
+        <cv-tile light>
+          <NsEmptyState :title="$t('status.no_route_title')"> </NsEmptyState>
+        </cv-tile>
+      </cv-column>
+      <cv-column v-else>
+        <cv-tile light>
+          <NsEmptyState :title="$t('status.all_services_running')">
+            <template #pictogram>
+              <CircleCheckPictogram />
+            </template>
+          </NsEmptyState>
+        </cv-tile>
       </cv-column>
     </cv-row>
     <cv-row v-else>
@@ -381,6 +471,7 @@ import {
 } from "@nethserver/ns8-ui-lib";
 import RestartModuleModal from "@/components/RestartModuleModal.vue";
 import Restart20 from "@carbon/icons-vue/es/restart/20";
+import { servicesToShow } from "@/servicesToShow";
 
 export default {
   name: "Status",
@@ -405,6 +496,10 @@ export default {
       redirectTimeout: 0,
       isRouteConfigured: false,
       host: "",
+      isPrivateCreators: false,
+      ldapDomain: "",
+      ldapDomainList: [],
+      rateLimit: 0,
       status: {
         instance: "",
         services: [],
@@ -459,11 +554,64 @@ export default {
     i18nVolumesTableColumns() {
       return this.i18nColumns(this.volumesTableColumns);
     },
-    failedServices() {
-      if (!this.status || !this.status.services) {
+    servicesList() {
+      return servicesToShow(
+        this.status.services,
+        this.host,
+        this.isRouteConfigured
+      );
+    },
+    // Every check below waits for the configuration, so no warning flashes
+    isConfigurationRead() {
+      return !this.loading.getConfiguration && !this.error.getConfiguration;
+    },
+    isRouteMissing() {
+      return (
+        this.isConfigurationRead &&
+        Boolean(this.host) &&
+        !this.isRouteConfigured
+      );
+    },
+    isHealthShown() {
+      if (this.loading.getConfiguration) {
+        return false;
+      }
+      return (
+        Boolean(this.error.getConfiguration) ||
+        (Boolean(this.host) && this.isRouteConfigured)
+      );
+    },
+    accessRule() {
+      if (!this.isConfigurationRead) {
+        return "";
+      }
+      if (this.isPrivateCreators) {
+        return this.ldapDomain ? "private_ldap" : "private";
+      }
+      return this.ldapDomain ? "ldap" : "public";
+    },
+    accessIcon() {
+      const icons = {
+        private: this.Firewall32,
+        private_ldap: this.Locked32,
+        ldap: this.User32,
+        public: this.WarningAlt32,
+      };
+      // No rule when the configuration was not read
+      return icons[this.accessRule] || this.Locked32;
+    },
+    healthWarnings() {
+      if (!this.isConfigurationRead) {
         return [];
       }
-      return this.status.services.filter((service) => service.failed);
+      const warnings = [];
+      if (this.accessRule === "public") {
+        warnings.push("warning_public");
+      }
+      if (this.ldapDomain && !this.ldapDomainList.includes(this.ldapDomain)) {
+        warnings.push("warning_domain_gone");
+      }
+      return warnings;
     },
   },
   beforeRouteEnter(to, from, next) {
@@ -540,6 +688,10 @@ export default {
       const config = taskResult.output;
       this.host = config.host;
       this.isRouteConfigured = config.route_configured;
+      this.isPrivateCreators = config.private_creators;
+      this.ldapDomain = config.ldap_domain;
+      this.ldapDomainList = config.ldap_domain_list;
+      this.rateLimit = config.rate_limit;
       this.loading.getConfiguration = false;
     },
     i18nColumns(cols) {
