@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+"""Disk use of the documents and state of the daily cleanup. A part that cannot be read is null."""
+
+import calendar
+import json
+import os
+import subprocess
+import sys
+import time
+
+import agent
+from privatebin_volume import VolumeError, volume_path
+
+TIMER = "privatebin-purge.timer"
+SERVICE = "privatebin-purge.service"
+
+
+def warn(reason):
+    # Never the output of a command: du names files, and a file name is a document ID
+    print(agent.SD_WARNING + reason, file=sys.stderr)
+
+
+def run(name, command, **env):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, errors="replace",
+                              timeout=40 if name == "du" else 30, env={**os.environ, **env})
+    except subprocess.TimeoutExpired:
+        warn(f"{name}: timeout")
+    except OSError:
+        warn(f"{name}: cannot run")
+    return None
+
+
+def used_bytes():
+    try:
+        path = volume_path()
+    except VolumeError as error:
+        warn(str(error))
+        return None
+    if path is None:
+        return 0
+
+    # The limit is inside unshare: killing podman alone would leave du running
+    result = run("du", ["podman", "unshare", "timeout", "-k", "5", "30", "du", "-s", "-B1", path], LC_ALL="C")
+    if result is None:
+        return None
+    if result.returncode == 124:
+        warn("du: timeout")
+        return None
+    errors = result.stderr.splitlines()
+    # A document deleted during the walk gives exit 1, and the total is still right
+    vanished = result.returncode == 1 and errors and all(
+        line.endswith("No such file or directory") for line in errors)
+    total = result.stdout.partition("\t")[0]
+    # No total at all when the folder itself is missing, as with a disk not mounted
+    if (result.returncode != 0 and not vanished) or not total.isdigit():
+        warn(f"du: exit {result.returncode}")
+        return None
+    return int(total)
+
+
+def unix_time(value):
+    if value in ("", "n/a", "0"):
+        return 0
+    return calendar.timegm(time.strptime(value, "%a %Y-%m-%d %H:%M:%S UTC"))
+
+
+def cleanup():
+    # systemd before 262 prints this date in local time, whatever --timestamp says
+    result = run("systemctl show", ["systemctl", "--user", "show", TIMER, SERVICE,
+                                    "--property=Id,ActiveState,LastTriggerUSec"], TZ="UTC")
+    if result is None:
+        return None
+    if result.returncode != 0:
+        warn(f"systemctl show: exit {result.returncode}")
+        return None
+    units = {}
+    for block in result.stdout.split("\n\n"):
+        properties = dict(line.partition("=")[::2] for line in block.splitlines())
+        units[properties.get("Id")] = properties
+    try:
+        return {
+            "scheduled": units[TIMER]["ActiveState"] == "active",
+            "last_run": unix_time(units[TIMER]["LastTriggerUSec"]),
+            # Not "Result": a run skipped by ExecCondition is inactive, not failed
+            "failed": units[SERVICE]["ActiveState"] == "failed",
+        }
+    except (KeyError, ValueError):
+        warn("systemctl show: unreadable output")
+        return None
+
+
+json.dump({"used_bytes": used_bytes(), "cleanup": cleanup()}, fp=sys.stdout)
