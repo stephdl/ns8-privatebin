@@ -88,6 +88,89 @@ Get health
     ${health} =    Run task    module/${module_id}/get-health    {}
     RETURN    ${health}
 
+Random ciphertext
+    # The ID is a hash of the ciphertext: each document and comment needs its own
+    ${ct} =    Evaluate    base64.b64encode(os.urandom(192)).decode()    modules=base64,os
+    RETURN    ${ct}
+
+Send to PrivateBin
+    [Arguments]    ${forwarded_for}    ${body}
+    # One address per post, or the delay between documents refuses it
+    ${port} =    Execute Command    runagent -m ${module_id} sh -c 'grep ^TCP_PORT= environment | cut -d= -f2'
+    ${answer} =    Execute Command
+    ...    curl -s -H 'X-Requested-With: JSONHttpRequest' -H 'X-Forwarded-For: ${forwarded_for}' --data '${body}' http://127.0.0.1:${port}/
+    ${result} =    Evaluate    json.loads($answer)    modules=json
+    Should Be Equal As Integers    ${result}[status]    0
+    RETURN    ${result}[id]
+
+Store a document
+    [Arguments]    ${forwarded_for}    ${discussion}=0    ${burn}=0    ${extra}=${EMPTY}
+    # PrivateBin takes extra values in the cipher parameters only
+    ${ct} =    Random ciphertext
+    ${id} =    Send to PrivateBin    ${forwarded_for}
+    ...    {"v":2,"adata":[["AAAAAAAAAAAAAAAAAAAAAA==","AAAAAAAAAAA=",100000,256,128,"aes","gcm","zlib"${extra}],"plaintext",${discussion},${burn}],"ct":"${ct}","meta":{"expire":"1week"}}
+    RETURN    ${id}    ${ct}
+
+Store a comment
+    [Arguments]    ${forwarded_for}    ${paste_id}
+    ${ct} =    Random ciphertext
+    Send to PrivateBin    ${forwarded_for}
+    ...    {"v":2,"adata":["AAAAAAAAAAAAAAAAAAAAAA==","AAAAAAAAAAA=",100000,256,128,"aes","gcm","zlib"],"ct":"${ct}","pasteid":"${paste_id}","parentid":"${paste_id}"}
+
+Fetch a document
+    [Arguments]    ${id}
+    ${port} =    Execute Command    runagent -m ${module_id} sh -c 'grep ^TCP_PORT= environment | cut -d= -f2'
+    ${answer} =    Execute Command
+    ...    curl -s -H 'X-Requested-With: JSONHttpRequest' 'http://127.0.0.1:${port}/?${id}'
+    ${document} =    Evaluate    json.loads($answer)    modules=json
+    RETURN    ${document}
+
+Search documents
+    [Arguments]    ${input}={}
+    ${result} =    Run task    module/${module_id}/search-documents    ${input}
+    RETURN    ${result}
+
+Find one document
+    [Arguments]    ${id}
+    ${result} =    Search documents    {"id":"${id}"}
+    Should Be Equal As Integers    ${result}[total]    1
+    Length Should Be    ${result}[documents]    1
+    Should Be Equal    ${result}[documents][0][id]    ${id}
+    RETURN    ${result}[documents][0]
+
+Listed IDs
+    [Arguments]    ${result}
+    ${ids} =    Evaluate    [document["id"] for document in $result["documents"]]
+    RETURN    ${ids}
+
+Remove a document
+    [Arguments]    ${id}
+    ${output} =    Run task    module/${module_id}/remove-document    {"id":"${id}"}    decode_json=${FALSE}
+    Should Be Empty    ${output}
+
+Removal is refused
+    [Arguments]    ${id}    ${error}
+    ${output} =    Run task    module/${module_id}/remove-document    {"id":"${id}"}
+    ...    decode_json=${FALSE}    rc_expected=2
+    Should Contain    ${output}    ${error}
+
+Document path
+    [Documentation]    Path of the document file inside the container, without its extension.
+    [Arguments]    ${id}
+    ${path} =    Set Variable    /srv/data/${id[0:2]}/${id[2:4]}/${id}
+    RETURN    ${path}
+
+In the container
+    [Arguments]    ${command}
+    ${rc} =    Execute Command    runagent -m ${module_id} podman exec privatebin-app ${command}
+    ...    return_rc=True  return_stdout=False
+    RETURN    ${rc}
+
+Journal names the removal
+    [Arguments]    ${journal}
+    ${count} =    Execute Command    ${journal} | grep -c -F 'remove-document'
+    Should Be True    ${count} > 0
+
 *** Test Cases ***
 Check if privatebin is installed correctly
     IF    '${SCENARIO}' == 'update'
@@ -268,6 +351,139 @@ Check the health while the timer is stopped
     ${health} =    Get health
     Should Be Equal    ${health}[cleanup][scheduled]    ${TRUE}
     [Teardown]    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.timer
+
+Check the list of documents
+    ${result} =    Search documents
+    Should Be True    ${result}[running]
+    Should Be True    ${result}[total] >= 1
+    ${ids} =    Listed IDs    ${result}
+    Should Contain    ${ids}    ${document_id}
+    ${row} =    Find one document    ${document_id}
+    ${now} =    Execute Command    date +%s
+    Should Be True    0 < ${row}[created] <= ${now}
+    # Stored for one week
+    Should Be True    ${row}[created] + 604000 < ${row}[expires] < ${row}[created] + 605600
+    Should Be True    ${row}[bytes] > len($CIPHERTEXT)
+    Should Be True    ${row}[readable]
+    ${unknown} =    Search documents    {"id":"0123456789abcdef"}
+    Should Be Equal As Integers    ${unknown}[total]    0
+    Should Be Empty    ${unknown}[documents]
+
+Check if a burn after reading document survives the list
+    ${id}    ${ct} =    Store a document    203.0.113.60    burn=1
+    ${result} =    Search documents
+    ${ids} =    Listed IDs    ${result}
+    Should Contain    ${ids}    ${id}
+    Find one document    ${id}
+    ${document} =    Fetch a document    ${id}
+    Should Be Equal As Integers    ${document}[status]    0
+    Should Be Equal    ${document}[ct]    ${ct}
+
+Check if extra values do not change the expiration
+    ${padding} =    Evaluate    "A" * 3000
+    ${id}    ${ct} =    Store a document    203.0.113.61    extra=,"${padding}",{"expire_date":1}
+    ${row} =    Find one document    ${id}
+    Should Be True    ${row}[readable]
+    Should Be True    ${row}[created] + 604000 < ${row}[expires] < ${row}[created] + 605600
+    Remove a document    ${id}
+
+Check if a damaged document is listed and removed
+    ${id}    ${ct} =    Store a document    203.0.113.62
+    ${path} =    Document path    ${id}
+    # Written from the container, so the file keeps its owner
+    ${rc} =    In the container    sh -c 'echo damaged > ${path}.php'
+    Should Be Equal As Integers    ${rc}  0
+    ${result} =    Search documents
+    ${ids} =    Listed IDs    ${result}
+    Should Contain    ${ids}    ${id}
+    Should Contain    ${ids}    ${document_id}
+    ${row} =    Find one document    ${id}
+    Should Not Be True    ${row}[readable]
+    Should Be Equal    ${row}[expires]    ${NONE}
+    Remove a document    ${id}
+    ${rc} =    In the container    test -e ${path}.php
+    Should Be Equal As Integers    ${rc}  1
+    # A damaged file left behind would upset the purge cases
+    [Teardown]    Run Keyword If Test Failed    In the container    rm -f ${path}.php
+
+Check if a removal takes the comments and keeps the others
+    ${id}    ${ct} =    Store a document    203.0.113.63    discussion=1
+    ${before} =    Find one document    ${id}
+    Store a comment    203.0.113.64    ${id}
+    ${after} =    Find one document    ${id}
+    Should Be True    ${after}[bytes] > ${before}[bytes]
+    ${path} =    Document path    ${id}
+    ${rc} =    In the container    test -d ${path}.discussion
+    Should Be Equal As Integers    ${rc}  0
+    Remove a document    ${id}
+    ${rc} =    In the container    test -e ${path}.php
+    Should Be Equal As Integers    ${rc}  1
+    ${rc} =    In the container    test -e ${path}.discussion
+    Should Be Equal As Integers    ${rc}  1
+    ${result} =    Search documents
+    ${ids} =    Listed IDs    ${result}
+    Should Not Contain    ${ids}    ${id}
+    Should Contain    ${ids}    ${document_id}
+    Read the stored document
+    Removal is refused    ${id}    document_not_found
+
+Check if a short ID is refused
+    FOR    ${action}    IN    search-documents    remove-document
+        Run task    module/${module_id}/${action}    {"id":"0123456789abcde"}
+        ...    decode_json=${FALSE}    rc_expected=10
+    END
+
+Check the documents while PrivateBin is stopped
+    ${running} =    Search documents
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user stop privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${stopped} =    Search documents
+    Should Not Be True    ${stopped}[running]
+    Should Be Equal    ${stopped}[documents]    ${running}[documents]
+    Should Be Equal    ${stopped}[total]    ${running}[total]
+    Removal is refused    ${document_id}    privatebin_not_running
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    20 times    3 seconds
+    ...    PrivateBin answers
+    Find one document    ${document_id}
+    Read the stored document
+    [Teardown]    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
+
+Check if no ID is in the journal
+    ${id}    ${ct} =    Store a document    203.0.113.65
+    ${cursor} =    Execute Command    journalctl -n 1 --show-cursor | sed -n 's/^-- cursor: //p'
+    Should Not Be Empty    ${cursor}
+    # Open no document from here: the web server may log its address
+    Search documents
+    Find one document    ${id}
+    Remove a document    ${id}
+    Removal is refused    ${id}    document_not_found
+    Run task    module/${module_id}/remove-document    {"id":"${id[0:15]}"}
+    ...    decode_json=${FALSE}    rc_expected=10
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user stop privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Removal is refused    ${document_id}    privatebin_not_running
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    20 times    3 seconds
+    ...    PrivateBin answers
+    ${uid} =    Execute Command    id -u ${module_id}
+    # JSON output: the command line journald adds to a line is searched too
+    ${journal} =    Set Variable    journalctl --all --no-pager -o json --after-cursor='${cursor}' _UID=${uid}
+    # An empty journal must not pass
+    Wait Until Keyword Succeeds    10 times    2 seconds
+    ...    Journal names the removal    ${journal}
+    # The short ID is the start of the full one: this search covers both
+    FOR    ${searched}    IN    ${id[0:15]}    ${document_id}
+        ${count} =    Execute Command    ${journal} | grep -c -F '${searched}'
+        Should Be Equal As Integers    ${count}    0
+    END
+    [Teardown]    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
 
 Check if the user domain is installed
     ${response} =    Run task    add-internal-provider    {"image":"openldap","node":1}
