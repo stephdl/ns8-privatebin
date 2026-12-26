@@ -145,7 +145,8 @@ Listed IDs
 
 Remove a document
     [Arguments]    ${id}
-    ${output} =    Run task    module/${module_id}/remove-document    {"id":"${id}"}    decode_json=${FALSE}
+    # api-cli prints "" for an action with no output: decoded, it is an empty text
+    ${output} =    Run task    module/${module_id}/remove-document    {"id":"${id}"}
     Should Be Empty    ${output}
 
 Removal is refused
