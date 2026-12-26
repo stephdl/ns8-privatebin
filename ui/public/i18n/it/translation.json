@@ -73,7 +73,7 @@
     "choose_expiration": "Scegli una scadenza",
     "expire_default_above_max": "La scadenza predefinita non può superare la scadenza più lunga",
     "burn_after_reading_selected": "Distruggi dopo la lettura selezionato per default",
-    "burn_after_reading_selected_helper": "Il documento viene eliminato dopo la prima lettura. Gli utenti possono comunque deselezionarlo.",
+    "burn_after_reading_selected_helper": "Il documento viene eliminato dopo la prima lettura. Gli utenti possono comunque deselezionare l'opzione.",
     "open_discussion": "Discussione selezionata per default",
     "qrcode": "Codice QR del link del documento",
     "editor_options": "Opzioni dell'editor",

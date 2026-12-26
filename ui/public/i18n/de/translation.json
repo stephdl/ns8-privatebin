@@ -107,7 +107,7 @@
     "creation_private_ldap_title": "Benutzer melden sich an, nur aus deinen Netzen",
     "creation_private_ldap_description": "Beide Regeln gelten. Außerhalb deiner Netze kann niemand ein Dokument erstellen, auch nicht mit Anmeldung. Es gibt keine Wartezeit zwischen Dokumenten.",
     "creation_public_title": "Jeder im Internet kann Dokumente erstellen",
-    "creation_public_description": "Bots können die Festplatte mit Dokumenten füllen. Die Wartezeit bremst sie nur. Verlange eine Anmeldung, oder behalte einen kurzen längsten Ablauf und eine kleine Größengrenze.",
+    "creation_public_description": "Bots können die Festplatte mit Dokumenten füllen. Die Wartezeit bremst sie nur. Verlange eine Anmeldung, oder verkürze den längsten Ablauf und verringere die maximale Dokumentgröße.",
     "rate_limit": "Wartezeit zwischen Dokumenten",
     "rate_limit_helper": "Dieselbe Adresse wartet so lange zwischen zwei Dokumenten oder Kommentaren.",
     "seconds": "Sekunden",

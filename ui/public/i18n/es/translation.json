@@ -73,7 +73,7 @@
     "choose_expiration": "Elige una caducidad",
     "expire_default_above_max": "La caducidad por defecto no puede superar la caducidad más larga",
     "burn_after_reading_selected": "Destruir tras la lectura marcado por defecto",
-    "burn_after_reading_selected_helper": "El documento se borra tras su primera lectura. Los usuarios pueden desmarcarlo.",
+    "burn_after_reading_selected_helper": "El documento se borra tras su primera lectura. Los usuarios pueden desmarcar la opción.",
     "open_discussion": "Discusión marcada por defecto",
     "qrcode": "Código QR del enlace del documento",
     "editor_options": "Opciones del editor",
