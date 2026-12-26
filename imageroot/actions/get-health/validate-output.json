@@ -1,0 +1,51 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Get PrivateBin health",
+    "$id": "http://nethserver.org/json-schema/task/output/privatebin/get-health",
+    "description": "Disk use of the documents and state of the daily cleanup",
+    "examples": [
+        {
+            "used_bytes": 163860480,
+            "cleanup": {
+                "scheduled": true,
+                "last_run": 1798243928,
+                "failed": false
+            }
+        },
+        {
+            "used_bytes": null,
+            "cleanup": null
+        }
+    ],
+    "type": "object",
+    "required": ["used_bytes", "cleanup"],
+    "additionalProperties": false,
+    "properties": {
+        "used_bytes": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "Disk use of the privatebin-data volume, 0 when it does not exist yet, null when it cannot be read"
+        },
+        "cleanup": {
+            "type": ["object", "null"],
+            "description": "null when systemd does not answer",
+            "required": ["scheduled", "last_run", "failed"],
+            "additionalProperties": false,
+            "properties": {
+                "scheduled": {
+                    "type": "boolean",
+                    "description": "privatebin-purge.timer is active"
+                },
+                "last_run": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Unix time when the timer last started the cleanup, 0 when never"
+                },
+                "failed": {
+                    "type": "boolean",
+                    "description": "The last run of privatebin-purge.service failed"
+                }
+            }
+        }
+    }
+}

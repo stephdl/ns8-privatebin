@@ -84,6 +84,10 @@ Read the stored document
     ${document} =    Evaluate    json.loads($answer)    modules=json
     Should Be Equal    ${document}[ct]    ${CIPHERTEXT}
 
+Get health
+    ${health} =    Run task    module/${module_id}/get-health    {}
+    RETURN    ${health}
+
 *** Test Cases ***
 Check if privatebin is installed correctly
     IF    '${SCENARIO}' == 'update'
@@ -104,6 +108,15 @@ Check the fresh configuration
     Should Be Equal    ${config}[expire_default]    1week
     Should Not Be True    ${config}[file_upload]
     Should Not Be True    ${config}[logo_set]
+
+Check the health of a new instance
+    # The release the update scenario starts from has no get-health
+    Skip If    '${SCENARIO}' == 'update'
+    ${health} =    Get health
+    Should Be Equal As Integers    ${health}[used_bytes]    0
+    Should Be Equal    ${health}[cleanup][scheduled]    ${FALSE}
+    Should Be Equal As Integers    ${health}[cleanup][last_run]    0
+    Should Be Equal    ${health}[cleanup][failed]    ${FALSE}
 
 Check a default expiration above the maximum is rejected
     ${output} =    Run task    module/${module_id}/configure-module
@@ -223,6 +236,39 @@ Check if an update keeps the configuration and the documents
     Should Contain    ${svg}    data:image/png;base64,${LOGO}
     Read the stored document
 
+Check the health with a stored document
+    ${health} =    Get health
+    Should Be True    ${health}[used_bytes] > 0
+    Should Be Equal    ${health}[cleanup][scheduled]    ${TRUE}
+    Should Be Equal    ${health}[cleanup][failed]    ${FALSE}
+
+Check the health while PrivateBin is stopped
+    ${running} =    Get health
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user stop privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${stopped} =    Get health
+    Should Be Equal As Integers    ${stopped}[used_bytes]    ${running}[used_bytes]
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    20 times    3 seconds
+    ...    PrivateBin answers
+    [Teardown]    Execute Command    runagent -m ${module_id} systemctl --user start privatebin.service
+
+Check the health while the timer is stopped
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user stop privatebin-purge.timer
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${health} =    Get health
+    Should Be Equal    ${health}[cleanup][scheduled]    ${FALSE}
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.timer
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${health} =    Get health
+    Should Be Equal    ${health}[cleanup][scheduled]    ${TRUE}
+    [Teardown]    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.timer
+
 Check if the user domain is installed
     ${response} =    Run task    add-internal-provider    {"image":"openldap","node":1}
     Set Suite Variable    ${ldap_id}    ${response['module_id']}
@@ -332,6 +378,26 @@ Check if the purge timer is active
     ${output}  ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.service
     ...    return_rc=True
     Should Be Equal As Integers    ${rc}  0
+
+Check if a failed cleanup is reported
+    # A paused container keeps its unit active, so the purge runs and podman exec fails
+    ${rc} =    Execute Command    runagent -m ${module_id} podman pause privatebin-app
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.service
+    ...    return_rc=True  return_stdout=False
+    Should Not Be Equal As Integers    ${rc}  0
+    ${health} =    Get health
+    Should Be Equal    ${health}[cleanup][failed]    ${TRUE}
+    ${rc} =    Execute Command    runagent -m ${module_id} podman unpause privatebin-app
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${rc} =    Execute Command    runagent -m ${module_id} systemctl --user start privatebin-purge.service
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${health} =    Get health
+    Should Be Equal    ${health}[cleanup][failed]    ${FALSE}
+    [Teardown]    Execute Command    runagent -m ${module_id} podman unpause privatebin-app
 
 Check if privatebin is removed correctly
     ${rc} =    Execute Command    remove-module --no-preserve ${module_id}

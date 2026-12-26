@@ -137,5 +137,10 @@ restarts the pod. A module never configured is left alone.
 | --- | --- |
 | `configure-module` | validates, saves the settings and the logo, binds the domain, writes the files, sets the route, restarts |
 | `get-configuration` | reads the settings, with the user domains and whether a logo is set |
+| `get-health` | reads the disk use of `privatebin-data` and the state of the daily cleanup |
 | `clone-module`, `restore-module` | copy and restore |
 | `destroy-module` | nothing to clean, the core removes the route |
+
+`get-health` returns `null` for a part it cannot read, and the other part keeps its value. The size
+is measured also while PrivateBin is stopped, on an additional disk too. After a restart of the user
+session and before the first cleanup, `last_run` can show the installation date instead of 0.

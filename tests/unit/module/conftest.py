@@ -16,6 +16,8 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tests/unit/stubs"))
+# The core puts this folder in the PYTHONPATH of every action
+sys.path.insert(0, str(ROOT / "imageroot/pypkg"))
 
 import agent  # noqa: E402,F401  # a test file that runs alone still needs it in sys.modules
 import agent.ldapproxy  # noqa: E402,F401
