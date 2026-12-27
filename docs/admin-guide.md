@@ -175,6 +175,16 @@ When CrowdSec runs on the node, it reads the Traefik logs. Tests on a node showe
 path scans and exploit probes in seconds, but a flood of valid document creations triggers no
 scenario. Do not rely on it against spam.
 
+### What the logs hold
+
+The journal of the node keeps a line for each request to PrivateBin: the visitor address, the time,
+the browser and, when a document is opened, its ID. With a login, it also keeps the user name and
+the address of each attempt.
+
+The content of the documents is never there, nor the key: browsers do not send the part of the link
+after `#`. But the journal can show which address opened which document, and when. Tell your users
+if your privacy rules ask for it. To read the lines, see [Troubleshooting](#troubleshooting).
+
 ### Remove a document
 
 Open the **Documents** page and paste the link of the document in the search field. A delete link
