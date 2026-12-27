@@ -56,7 +56,40 @@
     "cleanup_failed": "Fallita",
     "cleanup_description": "Pulizia giornaliera dei documenti scaduti",
     "warning_cleanup_title": "La pulizia giornaliera non è attiva",
-    "warning_cleanup_description": "I documenti scaduti possono restare sul disco. Salva di nuovo le impostazioni per avviarla."
+    "warning_cleanup_description": "I documenti scaduti possono restare sul disco. Salva di nuovo le impostazioni per avviarla.",
+    "go_to_documents": "Vai ai documenti"
+  },
+  "documents": {
+    "title": "Documenti",
+    "description": "Il server non può leggere i documenti. Si vedono solo la data di creazione, la scadenza e la dimensione.",
+    "refresh": "Aggiorna",
+    "search": "Cerca per ID o incolla un link",
+    "search_helper": "Di un link viene conservato solo l'ID. La chiave dopo # non lascia mai il browser.",
+    "search_no_id": "Nessun ID di documento in questo testo. Incolla il link completo, o i 16 caratteri dopo il punto interrogativo.",
+    "col_id": "ID",
+    "col_created": "Creato",
+    "col_expires": "Scadenza",
+    "col_size": "Dimensione",
+    "never": "Mai",
+    "expired": "Scaduto",
+    "unknown": "Sconosciuto",
+    "no_documents": "Nessun documento",
+    "no_documents_description": "I documenti compaiono qui quando qualcuno li crea.",
+    "not_configured_description": "Imposta un nome host nelle impostazioni per avviare PrivateBin.",
+    "no_match": "Nessun documento con questo ID",
+    "no_match_description": "È scaduto, è stato eliminato, o si trova su un'altra istanza.",
+    "no_match_cut_description": "Sono elencati solo i documenti più recenti. Incolla l'ID completo per trovarne uno più vecchio.",
+    "cut_title": "L'elenco non è completo",
+    "cut_description": "Mostra i {shown} documenti più recenti su {total}. Cerca con un ID completo o un link per trovarne uno più vecchio.",
+    "stopped_title": "PrivateBin è fermo",
+    "stopped_description": "Si possono vedere i documenti, ma non rimuoverli.",
+    "go_to_status": "Vai allo stato",
+    "remove": "Rimuovi",
+    "remove_title": "Rimuovi documento",
+    "remove_description": "Il documento e i suoi commenti vengono eliminati per tutti. L'operazione non può essere annullata. I backup fatti prima lo contengono ancora.",
+    "remove_confirm": "Rimuovi documento",
+    "gone_title": "Questo documento non c'era già più",
+    "gone_description": "Il documento {id} è scaduto, è stato letto una volta, o è stato eliminato da qualcun altro."
   },
   "settings": {
     "title": "Impostazioni",
@@ -166,7 +199,9 @@
     "list-backups": "Elenca i backup",
     "list-installed-modules": "Elenca i moduli installati",
     "restart-module": "Riavvia il modulo",
-    "get-health": "Ottieni lo stato di salute"
+    "get-health": "Ottieni lo stato di salute",
+    "search-documents": "Cerca documenti",
+    "remove-document": "Rimuovi documento"
   },
   "error": {
     "error": "Errore",

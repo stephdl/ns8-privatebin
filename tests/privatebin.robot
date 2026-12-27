@@ -578,14 +578,18 @@ Take screenshots of the module pages
     # The page fills itself from several tasks: let them land
     Sleep    5s
     Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/1._Status.png
+    Go To    https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=documents
+    Wait For Elements State    iframe >>> h2 >> text="Documents"    visible    timeout=10s
+    Sleep    5s
+    Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/2._Documents.png
     Go To    https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=settings
     Wait For Elements State    iframe >>> h2 >> text="Settings"    visible    timeout=10s
     Sleep    5s
-    Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/2._Settings.png
+    Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/3._Settings.png
     Go To    https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=about
     Wait For Elements State    iframe >>> h2 >> text="About"    visible    timeout=10s
     Sleep    5s
-    Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/3._About.png
+    Take Screenshot    filename=${OUTPUT DIR}/browser/screenshot/4._About.png
     Close Browser
 
 Check if the purge timer is active

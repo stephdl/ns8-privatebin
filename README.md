@@ -81,7 +81,7 @@ The unit tests need only podman. They run in a container and change nothing in t
 tests/unit/run.sh
 ```
 
-They cover the access rules, the sessions, the account check and the brute force guard of the login server, on the Python image of its Containerfile. They also run the generated configuration and the settings validation on Python 3.11 and 3.13, the versions of the NS8 core. And they check which services the Status page lists and what its cleanup card says, on the Node version of `build-images.sh`.
+They cover the access rules, the sessions, the account check and the brute force guard of the login server, on the Python image of its Containerfile. They also run the generated configuration and the settings validation on Python 3.11 and 3.13, the versions of the NS8 core. And they check which services the Status page lists, what its cleanup card says and how the Documents page reads a pasted link, on the Node version of `build-images.sh`.
 
 ## UI translation
 

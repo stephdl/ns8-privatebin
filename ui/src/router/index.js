@@ -17,6 +17,12 @@ const routes = [
     alias: "/status", // important
   },
   {
+    path: "/documents",
+    name: "Documents",
+    component: () =>
+      import(/* webpackChunkName: "documents" */ "../views/Documents.vue"),
+  },
+  {
     path: "/settings",
     name: "Settings",
     component: Settings,

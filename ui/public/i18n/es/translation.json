@@ -56,7 +56,40 @@
     "cleanup_failed": "Fallida",
     "cleanup_description": "Limpieza diaria de los documentos caducados",
     "warning_cleanup_title": "La limpieza diaria no está funcionando",
-    "warning_cleanup_description": "Los documentos caducados pueden quedarse en el disco. Guarda los ajustes de nuevo para iniciarla."
+    "warning_cleanup_description": "Los documentos caducados pueden quedarse en el disco. Guarda los ajustes de nuevo para iniciarla.",
+    "go_to_documents": "Ir a los documentos"
+  },
+  "documents": {
+    "title": "Documentos",
+    "description": "El servidor no puede leer los documentos. Solo se ve cuándo se crearon, cuándo caducan y su tamaño.",
+    "refresh": "Actualizar",
+    "search": "Buscar por ID o pegar un enlace",
+    "search_helper": "De un enlace solo se conserva el ID. La clave después de # nunca sale de su navegador.",
+    "search_no_id": "No hay ningún ID de documento en este texto. Pegue el enlace completo, o los 16 caracteres después del signo de interrogación.",
+    "col_id": "ID",
+    "col_created": "Creado",
+    "col_expires": "Caduca",
+    "col_size": "Tamaño",
+    "never": "Nunca",
+    "expired": "Caducado",
+    "unknown": "Desconocido",
+    "no_documents": "No hay documentos",
+    "no_documents_description": "Los documentos aparecen aquí cuando alguien los crea.",
+    "not_configured_description": "Defina un nombre de host en Ajustes para iniciar PrivateBin.",
+    "no_match": "No hay ningún documento con este ID",
+    "no_match_description": "Ha caducado, se ha eliminado, o está en otra instancia.",
+    "no_match_cut_description": "Solo se listan los documentos más recientes. Pegue el ID completo para encontrar uno más antiguo.",
+    "cut_title": "La lista no está completa",
+    "cut_description": "Muestra los {shown} documentos más recientes de {total}. Busque con un ID completo o un enlace para encontrar uno más antiguo.",
+    "stopped_title": "PrivateBin está detenido",
+    "stopped_description": "Puede ver los documentos, pero no eliminarlos.",
+    "go_to_status": "Ir al estado",
+    "remove": "Eliminar",
+    "remove_title": "Eliminar documento",
+    "remove_description": "El documento y sus comentarios se eliminan para todos. No se puede deshacer. Las copias de seguridad hechas antes todavía lo contienen.",
+    "remove_confirm": "Eliminar documento",
+    "gone_title": "Este documento ya no existía",
+    "gone_description": "El documento {id} ha caducado, se leyó una vez, o lo eliminó otra persona."
   },
   "settings": {
     "title": "Ajustes",
@@ -166,7 +199,9 @@
     "list-backups": "Listar las copias de seguridad",
     "list-installed-modules": "Listar los módulos instalados",
     "restart-module": "Reiniciar el módulo",
-    "get-health": "Obtener estado"
+    "get-health": "Obtener estado",
+    "search-documents": "Buscar documentos",
+    "remove-document": "Eliminar documento"
   },
   "error": {
     "error": "Error",

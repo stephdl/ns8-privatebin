@@ -56,7 +56,40 @@
     "cleanup_failed": "Huts egin du",
     "cleanup_description": "Iraungitako dokumentuen eguneroko garbiketa",
     "warning_cleanup_title": "Eguneroko garbiketa ez dago martxan",
-    "warning_cleanup_description": "Iraungitako dokumentuak diskoan gera daitezke. Gorde ezarpenak berriro, abiarazteko."
+    "warning_cleanup_description": "Iraungitako dokumentuak diskoan gera daitezke. Gorde ezarpenak berriro, abiarazteko.",
+    "go_to_documents": "Joan dokumentuetara"
+  },
+  "documents": {
+    "title": "Dokumentuak",
+    "description": "Zerbitzariak ezin ditu dokumentuak irakurri. Noiz sortu ziren, noiz iraungitzen diren eta haien tamaina bakarrik ikusten dira.",
+    "refresh": "Freskatu",
+    "search": "Bilatu ID bidez edo itsatsi esteka bat",
+    "search_helper": "Esteka baten IDa bakarrik gordetzen da. # ondoren dagoen gakoa ez da inoiz zure nabigatzailetik irteten.",
+    "search_no_id": "Testu honetan ez dago dokumentu IDrik. Itsatsi esteka osoa, edo galdera-ikurraren ondorengo 16 karaktereak.",
+    "col_id": "ID",
+    "col_created": "Sortua",
+    "col_expires": "Iraungitzea",
+    "col_size": "Tamaina",
+    "never": "Inoiz ez",
+    "expired": "Iraungita",
+    "unknown": "Ezezaguna",
+    "no_documents": "Dokumenturik ez",
+    "no_documents_description": "Dokumentuak hemen agertzen dira norbaitek sortzen dituenean.",
+    "not_configured_description": "Ezarri ostalari-izen bat Ezarpenetan PrivateBin abiarazteko.",
+    "no_match": "ID hau duen dokumenturik ez",
+    "no_match_description": "Iraungi egin da, ezabatu egin da, edo beste instantzia batean dago.",
+    "no_match_cut_description": "Dokumentu berrienak bakarrik zerrendatzen dira. Itsatsi ID osoa zaharrago bat aurkitzeko.",
+    "cut_title": "Zerrenda ez dago osorik",
+    "cut_description": "{total} dokumentutik {shown} berrienak erakusten ditu. Bilatu ID oso batekin edo esteka batekin zaharrago bat aurkitzeko.",
+    "stopped_title": "PrivateBin geldituta dago",
+    "stopped_description": "Dokumentuak ikus ditzakezu, baina ezin dituzu kendu.",
+    "go_to_status": "Joan egoerara",
+    "remove": "Kendu",
+    "remove_title": "Kendu dokumentua",
+    "remove_description": "Dokumentua eta haren iruzkinak guztientzat ezabatzen dira. Ezin da desegin. Lehenago egindako babeskopiek oraindik badute.",
+    "remove_confirm": "Kendu dokumentua",
+    "gone_title": "Dokumentu hau jada ez zegoen",
+    "gone_description": "{id} dokumentua iraungi egin da, behin irakurri da, edo beste norbaitek ezabatu du."
   },
   "settings": {
     "title": "Ezarpenak",
@@ -166,7 +199,9 @@
     "list-backups": "Zerrendatu babeskopiak",
     "list-installed-modules": "Zerrendatu instalatutako moduluak",
     "restart-module": "Berrabiarazi modulua",
-    "get-health": "Eskuratu egoera"
+    "get-health": "Eskuratu egoera",
+    "search-documents": "Bilatu dokumentuak",
+    "remove-document": "Kendu dokumentua"
   },
   "error": {
     "error": "Errorea",

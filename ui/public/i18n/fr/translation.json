@@ -56,7 +56,40 @@
     "cleanup_failed": "Échoué",
     "cleanup_description": "Nettoyage quotidien des documents expirés",
     "warning_cleanup_title": "Le nettoyage quotidien ne fonctionne pas",
-    "warning_cleanup_description": "Des documents expirés peuvent rester sur le disque. Enregistrez à nouveau les paramètres pour le démarrer."
+    "warning_cleanup_description": "Des documents expirés peuvent rester sur le disque. Enregistrez à nouveau les paramètres pour le démarrer.",
+    "go_to_documents": "Aller aux documents"
+  },
+  "documents": {
+    "title": "Documents",
+    "description": "Le serveur ne peut pas lire les documents. Vous voyez seulement leur date de création, leur date d'expiration et leur taille.",
+    "refresh": "Actualiser",
+    "search": "Rechercher par ID ou coller un lien",
+    "search_helper": "Seul l'ID d'un lien est conservé. La clé après # ne quitte jamais votre navigateur.",
+    "search_no_id": "Aucun ID de document dans ce texte. Collez le lien complet, ou les 16 caractères après le point d'interrogation.",
+    "col_id": "ID",
+    "col_created": "Créé",
+    "col_expires": "Expire",
+    "col_size": "Taille",
+    "never": "Jamais",
+    "expired": "Expiré",
+    "unknown": "Inconnu",
+    "no_documents": "Aucun document",
+    "no_documents_description": "Les documents s'affichent ici dès que quelqu'un en crée.",
+    "not_configured_description": "Définissez un nom d'hôte dans les paramètres pour démarrer PrivateBin.",
+    "no_match": "Aucun document avec cet ID",
+    "no_match_description": "Il a expiré, a été supprimé, ou se trouve sur une autre instance.",
+    "no_match_cut_description": "Seuls les documents les plus récents sont listés. Collez l'ID complet pour en trouver un plus ancien.",
+    "cut_title": "La liste n'est pas complète",
+    "cut_description": "Elle affiche les {shown} documents les plus récents sur {total}. Recherchez avec un ID complet ou un lien pour en trouver un plus ancien.",
+    "stopped_title": "PrivateBin est arrêté",
+    "stopped_description": "Vous pouvez voir les documents, mais pas les supprimer.",
+    "go_to_status": "Aller à l'état",
+    "remove": "Supprimer",
+    "remove_title": "Supprimer le document",
+    "remove_description": "Le document et ses commentaires sont supprimés pour tout le monde. Cette action est irréversible. Les sauvegardes faites avant le contiennent toujours.",
+    "remove_confirm": "Supprimer le document",
+    "gone_title": "Ce document avait déjà disparu",
+    "gone_description": "Le document {id} a expiré, a été lu une fois, ou a été supprimé par quelqu'un d'autre."
   },
   "settings": {
     "title": "Paramètres",
@@ -166,7 +199,9 @@
     "list-backups": "Lister les sauvegardes",
     "list-installed-modules": "Lister les modules installés",
     "restart-module": "Redémarrer le module",
-    "get-health": "Obtenir l'état de santé"
+    "get-health": "Obtenir l'état de santé",
+    "search-documents": "Rechercher des documents",
+    "remove-document": "Supprimer le document"
   },
   "error": {
     "error": "Erreur",
