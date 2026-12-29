@@ -187,9 +187,10 @@ if your privacy rules ask for it. To read the lines, see [Troubleshooting](#trou
 
 ### Remove a document
 
-Open the **Documents** page and paste the link of the document in the search field. A delete link
-or the ID alone work too. Only the ID is kept: the key after `#` stays in your browser. Then choose
-**Remove** in the menu of the row. The document and its comments are deleted for everyone.
+Open the **Documents** page and paste the link of the document in the search field. A delete link,
+the ID alone, or a link rewritten by a mail filter like Outlook Safe Links work too. Only the ID is
+kept: the key after `#` stays in your browser. Then choose **Remove** in the menu of the row. The
+document and its comments are deleted for everyone.
 
 - The page lists the 1000 newest documents. To find an older one, paste its link or its full ID.
 - PrivateBin must run. When it is stopped, the list shows but **Remove** is disabled.
