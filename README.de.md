@@ -100,6 +100,6 @@ Node-Version von `build-images.sh`.
 ## Übersetzungen
 
 Die Oberfläche ist in `ui/public/i18n/<lang>/translation.json` ins Englische, Französische,
-Italienische, Deutsche, Spanische, Portugiesische, brasilianische Portugiesisch und Baskische
-übersetzt. Diese README und die Seiten in `docs/` sind in `README.<lang>.md` und
-`docs/<lang>/` ins Französische, Spanische, Italienische und Deutsche übersetzt.
+Italienische, Deutsche, Spanische, Portugiesische und Baskische übersetzt. Diese README und die
+Seiten in `docs/` sind in `README.<lang>.md` und `docs/<lang>/` ins Französische, Spanische,
+Italienische und Deutsche übersetzt.
