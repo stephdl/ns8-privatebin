@@ -1,5 +1,7 @@
 # User guide
 
+**English** · [Français](fr/user-guide.md) · [Español](es/user-guide.md) · [Italiano](it/user-guide.md) · [Deutsch](de/user-guide.md)
+
 This guide is for the people who share text or files with PrivateBin: a password for a colleague,
 a log for a supplier, a file too big for an email. Your administrator gives you the address, like
 `https://privatebin.example.org/`.

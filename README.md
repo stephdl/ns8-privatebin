@@ -1,5 +1,7 @@
 # ns8-privatebin
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 [PrivateBin](https://privatebin.info/) for [NethServer 8](https://github.com/NethServer/ns8-core).
 Share text and files with end-to-end encryption. The browser encrypts each document before it
 leaves, and the server never sees its content.
@@ -62,7 +64,7 @@ Let's Encrypt needs a valid public domain name for `host`, pointing to the node.
 
 ## Testing
 
-The Robot Framework tests in [tests/](tests/) run on a NS8 node, in one of two scenarios:
+The Robot Framework tests in [tests/](tests/) run on an NS8 node, in one of two scenarios:
 
 - `install` installs the image under test on a clean node.
 - `update` installs the release of the stephdl forge, then updates it to the image under test.
@@ -83,6 +85,9 @@ tests/unit/run.sh
 
 They cover the access rules, the sessions, the account check and the brute force guard of the login server, on the Python image of its Containerfile. They also run the generated configuration and the settings validation on Python 3.11 and 3.13, the versions of the NS8 core. And they check which services the Status page lists, what its cleanup card says and how the Documents page reads a pasted link, on the Node version of `build-images.sh`.
 
-## UI translation
+## Translations
 
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
+The UI is translated into English, French, Italian, German, Spanish, Portuguese, Brazilian
+Portuguese and Basque, in `ui/public/i18n/<lang>/translation.json`. This README and the pages
+of `docs/` are translated into French, Spanish, Italian and German, in `README.<lang>.md` and
+`docs/<lang>/`.
