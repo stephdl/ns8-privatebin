@@ -1,5 +1,7 @@
 # Admin guide
 
+**English** · [Français](fr/admin-guide.md) · [Español](es/admin-guide.md) · [Italiano](it/admin-guide.md) · [Deutsch](de/admin-guide.md)
+
 This guide is for the NS8 administrator who runs the module. The people who share documents have
 their own [user guide](user-guide.md). How the module works inside is in
 [architecture](architecture.md).
@@ -228,6 +230,9 @@ A restore or a plain clone keeps the source host. When that host is already used
 the instance gets no route: Status and Settings show a warning, and saving a new host name in
 Settings publishes it. A
 move keeps its host and its route.
+
+A restore, a clone and a move turn Let's Encrypt off, because the DNS may still point to the
+old node. Turn it on again in Settings when the host name points to the new one.
 
 ## Upgrade
 

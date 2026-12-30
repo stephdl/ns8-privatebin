@@ -29,7 +29,8 @@ if agent.http_route_in_use(domain=renv["TRAEFIK_HOST"]):
     sys.exit(0)
 
 data["host"] = renv["TRAEFIK_HOST"]
-data["lets_encrypt"] = renv.get("TRAEFIK_LETS_ENCRYPT") == "True"
+# Off in a copy: the DNS may still point to the other node
+data["lets_encrypt"] = False
 
 configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data=data)
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

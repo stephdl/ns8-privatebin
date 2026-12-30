@@ -1,5 +1,7 @@
 # Architecture
 
+**English** · [Français](fr/architecture.md) · [Español](es/architecture.md) · [Italiano](it/architecture.md) · [Deutsch](de/architecture.md)
+
 How ns8-privatebin works inside. For the daily use of the module, see the
 [admin guide](admin-guide.md).
 
@@ -116,9 +118,9 @@ flowchart LR
 The backup holds `state/privatebin/settings.json`, `state/privatebin/icon.svg` and the
 `privatebin-data` volume. The other files are generated again. The session key is left out.
 
-`restore-module` copies the host and Let's Encrypt back, reads `settings.json` over the defaults,
-and runs `configure-module`. If the host is already used on the cluster, it only writes the files
-and leaves the instance without a route.
+`restore-module` copies the host back, reads `settings.json` over the defaults, and runs
+`configure-module`. If the host is already used on the cluster, it only writes the files and
+leaves the instance without a route.
 
 `clone-module` without `replace` writes the files and stops: the clone has no route until it gets
 a new host name. With `replace`, a move, it runs `configure-module` with the same host.
