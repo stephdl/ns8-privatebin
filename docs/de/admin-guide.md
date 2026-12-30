@@ -251,6 +251,10 @@ Cluster bereits verwendet wird, erhält die Instanz keine Route: Status und Eins
 eine Warnung, und das Speichern eines neuen Hostnamens in den Einstellungen veröffentlicht sie.
 Ein Verschieben behält Host und Route.
 
+Eine Wiederherstellung, ein Klon und eine Verschiebung deaktivieren Let's Encrypt, weil das DNS
+möglicherweise noch auf den alten Knoten zeigt. Aktivieren Sie es in den Einstellungen wieder,
+wenn der Hostname auf den neuen Knoten zeigt.
+
 ## Upgrade
 
 Renovate öffnet die Pull Requests für Image-Updates. Nach einem Update schreibt das Modul seine

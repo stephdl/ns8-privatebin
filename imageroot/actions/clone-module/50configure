@@ -34,7 +34,8 @@ except FileNotFoundError:
     pass
 
 data["host"] = os.environ["TRAEFIK_HOST"]
-data["lets_encrypt"] = os.environ.get("TRAEFIK_LETS_ENCRYPT") == "True"
+# Off in a copy: the DNS may still point to the other node
+data["lets_encrypt"] = False
 
 configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data=data)
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

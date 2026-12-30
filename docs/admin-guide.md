@@ -231,6 +231,9 @@ the instance gets no route: Status and Settings show a warning, and saving a new
 Settings publishes it. A
 move keeps its host and its route.
 
+A restore, a clone and a move turn Let's Encrypt off, because the DNS may still point to the
+old node. Turn it on again in Settings when the host name points to the new one.
+
 ## Upgrade
 
 Renovate opens the image update pull requests. After an update, the module writes its

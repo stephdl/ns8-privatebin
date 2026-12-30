@@ -251,6 +251,10 @@ est déjà utilisé sur le cluster, l'instance n'obtient aucune route : État et
 un avertissement, et l'enregistrement d'un nouveau nom d'hôte dans Paramètres la publie. Un
 déplacement conserve son nom d'hôte et sa route.
 
+Une restauration, un clonage et un déplacement désactivent Let's Encrypt, parce que le DNS peut
+encore pointer vers l'ancien nœud. Réactivez-le dans les Paramètres quand le nom d'hôte pointe
+vers le nouveau.
+
 ## Mise à niveau
 
 Renovate ouvre les pull requests de mise à jour de l'image. Après une mise à jour, le module

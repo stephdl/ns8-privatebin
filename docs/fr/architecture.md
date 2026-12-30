@@ -122,9 +122,9 @@ flowchart LR
 La sauvegarde contient `state/privatebin/settings.json`, `state/privatebin/icon.svg` et le volume
 `privatebin-data`. Les autres fichiers sont régénérés. La clé de session est exclue.
 
-`restore-module` recopie le nom d'hôte et le réglage Let's Encrypt, lit `settings.json` par-dessus
-les valeurs par défaut, puis exécute `configure-module`. Si le nom d'hôte est déjà utilisé sur le
-cluster, il écrit seulement les fichiers et laisse l'instance sans route.
+`restore-module` recopie le nom d'hôte, lit `settings.json` par-dessus les valeurs par défaut,
+puis exécute `configure-module`. Si le nom d'hôte est déjà utilisé sur le cluster, il écrit
+seulement les fichiers et laisse l'instance sans route.
 
 `clone-module` sans `replace` écrit les fichiers et s'arrête : le clone n'a pas de route tant
 qu'il n'a pas reçu un nouveau nom d'hôte. Avec `replace`, un déplacement, il exécute

@@ -122,9 +122,9 @@ La copia de seguridad contiene `state/privatebin/settings.json`, `state/privateb
 volumen `privatebin-data`. Los demás archivos se generan de nuevo. La clave de sesión queda
 fuera.
 
-`restore-module` vuelve a copiar el host y Let's Encrypt, aplica `settings.json` sobre los
-valores por defecto y ejecuta `configure-module`. Si el host ya se usa en el clúster, solo escribe los
-archivos y deja la instancia sin ruta.
+`restore-module` vuelve a copiar el host, aplica `settings.json` sobre los valores por defecto
+y ejecuta `configure-module`. Si el host ya se usa en el clúster, solo escribe los archivos y
+deja la instancia sin ruta.
 
 `clone-module` sin `replace` escribe los archivos y se detiene: el clon no tiene ruta hasta que
 recibe un nombre de host nuevo. Con `replace`, un traslado, ejecuta `configure-module` con el

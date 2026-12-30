@@ -247,6 +247,10 @@ Una restauración o una clonación simple conserva el host de origen. Cuando ese
 el clúster, la instancia no obtiene ruta: Estado y Ajustes muestran un aviso, y guardar un nuevo
 nombre de host en Ajustes la publica. Un traslado conserva su host y su ruta.
 
+Una restauración, una clonación y un traslado desactivan Let's Encrypt, porque el DNS puede
+seguir apuntando al nodo antiguo. Actívelo de nuevo en Ajustes cuando el nombre de host apunte
+al nuevo.
+
 ## Actualización
 
 Renovate abre las pull requests de actualización de la imagen. Tras una actualización, el módulo

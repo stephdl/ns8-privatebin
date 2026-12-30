@@ -245,6 +245,10 @@ nel cluster, l'istanza non riceve alcuna route: Stato e Impostazioni mostrano un
 salvando un nuovo nome host in Impostazioni la si pubblica. Uno spostamento mantiene il proprio
 host e la propria route.
 
+Un ripristino, una clonazione e uno spostamento disattivano Let's Encrypt, perché il DNS
+potrebbe puntare ancora al vecchio nodo. Riattivarlo nelle Impostazioni quando il nome host
+punta a quello nuovo.
+
 ## Aggiornamento
 
 Renovate apre le pull request di aggiornamento dell'immagine. Dopo un aggiornamento, il modulo

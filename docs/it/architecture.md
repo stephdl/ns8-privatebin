@@ -121,9 +121,9 @@ flowchart LR
 Il backup contiene `state/privatebin/settings.json`, `state/privatebin/icon.svg` e il volume
 `privatebin-data`. Gli altri file vengono rigenerati. La chiave di sessione è esclusa.
 
-`restore-module` ricopia l'host e Let's Encrypt, legge `settings.json` sopra i valori
-predefiniti, ed esegue `configure-module`. Se l'host è già usato nel cluster, scrive solo i file
-e lascia l'istanza senza route.
+`restore-module` ricopia l'host, legge `settings.json` sopra i valori predefiniti, ed esegue
+`configure-module`. Se l'host è già usato nel cluster, scrive solo i file e lascia l'istanza
+senza route.
 
 `clone-module` senza `replace` scrive i file e si ferma: il clone non ha alcuna route finché non
 riceve un nuovo nome host. Con `replace`, uno spostamento, esegue `configure-module` con lo

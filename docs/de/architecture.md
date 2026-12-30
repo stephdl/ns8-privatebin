@@ -123,9 +123,9 @@ Das Backup enthält `state/privatebin/settings.json`, `state/privatebin/icon.svg
 `privatebin-data`. Die anderen Dateien werden neu erzeugt. Der Sitzungsschlüssel ist nicht
 enthalten.
 
-`restore-module` kopiert den Host und die Let's-Encrypt-Einstellung zurück, liest
-`settings.json` ein, dessen Werte die Standardwerte ersetzen, und führt `configure-module` aus. Wenn der Host auf dem
-Cluster bereits verwendet wird, schreibt es nur die Dateien und lässt die Instanz ohne Route.
+`restore-module` kopiert den Host zurück, liest `settings.json` ein, dessen Werte die
+Standardwerte ersetzen, und führt `configure-module` aus. Wenn der Host auf dem Cluster bereits
+verwendet wird, schreibt es nur die Dateien und lässt die Instanz ohne Route.
 
 `clone-module` ohne `replace` schreibt die Dateien und hört dort auf: Der Klon hat keine Route,
 bis er einen neuen Hostnamen erhält. Mit `replace`, also beim Verschieben, führt es
