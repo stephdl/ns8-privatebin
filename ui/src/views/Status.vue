@@ -500,6 +500,7 @@
       :visible="isShownRestartModuleModal"
       :node="status.node"
       @hide="isShownRestartModuleModal = false"
+      @restarted="reloadStatus"
     />
   </cv-grid>
 </template>
@@ -560,6 +561,7 @@ export default {
       backups: [],
       Restart20,
       isShownRestartModuleModal: false,
+      isRestarted: false,
       imagesTablePage: [],
       imagesTableColumns: ["name", "size", "created"],
       volumesTablePage: [],
@@ -607,9 +609,10 @@ export default {
       return this.i18nColumns(this.volumesTableColumns);
     },
     servicesList() {
+      // right after a restart the services are still starting, so only failures count
       return servicesToShow(
         this.status.services,
-        this.host,
+        this.isRestarted ? "" : this.host,
         this.isRouteConfigured
       );
     },
@@ -711,6 +714,11 @@ export default {
     this.getHealth();
   },
   methods: {
+    reloadStatus() {
+      this.isRestarted = true;
+      this.getStatus();
+      this.getHealth();
+    },
     goToWebapp() {
       window.open(`https://${this.host}`, "_blank");
     },
